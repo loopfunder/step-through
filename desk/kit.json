@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "catalog": "lessons",
+  "index": "lessons/index.json",
+  "checker": "lesson.mjs",
+  "stage": "lesson",
+  "registry": "build-lessons-index.mjs",
+  "seedIds": [
+    "a001",
+    "a002",
+    "a003"
+  ],
+  "specs": true,
+  "pages": [
+    "index.html",
+    "src",
+    "lessons",
+    "LICENSE",
+    "LICENSE-LESSONS",
+    "NOTICE"
+  ]
+}
