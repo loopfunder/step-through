@@ -1,0 +1,8 @@
+{
+  "id": "a004",
+  "algorithm": "binary-search",
+  "title": "The Lower Middle Detour",
+  "statement": "The first probe rules out the right half, but probing the lower of the two remaining cells leaves one last check.",
+  "input": { "values": [-41, -16, 4, 19, 57], "target": -16 },
+  "question": { "kind": "last-probe", "answers": [2, 3, 1, 0], "correct": 2 }
+}
