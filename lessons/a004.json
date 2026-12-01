@@ -1,0 +1,26 @@
+{
+  "id": "a004",
+  "algorithm": "binary-search",
+  "title": "Binary search study",
+  "statement": "Follow the changes in the working state as each decision takes effect.",
+  "input": {
+    "values": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "target": 8
+  },
+  "question": {
+    "kind": "last-probe",
+    "answers": [
+      4,
+      0,
+      1,
+      2
+    ],
+    "correct": 0
+  }
+}
