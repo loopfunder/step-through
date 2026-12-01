@@ -48,8 +48,10 @@ export function diagram({ input, algorithm }) {
     for (const [a, b, w] of edges) {
       const [ax, ay] = positions[a], [bx, by] = positions[b];
       const long = depth.get(b) - depth.get(a) > 1;
-      const cx = (ax + bx) / 2,
-        cy = long ? Math.min(ay, by) - Math.min(107, 45 + 15 * (depth.get(b) - depth.get(a))) : (ay + by) / 2;
+      const cx = (ax + bx) / 2, middle = (ay + by) / 2;
+      const between = nodes.filter(name => positions[name][0] > ax && positions[name][0] < bx);
+      const clearance = Math.min(ay, by, ...between.map(name => positions[name][1])) - 36;
+      const cy = long ? 2 * Math.max(18, clearance) - middle : middle;
       const left = Math.hypot(cx - ax, cy - ay), right = Math.hypot(bx - cx, by - cy);
       const x1 = ax + 15 * (cx - ax) / left, y1 = ay + 15 * (cy - ay) / left;
       const x2 = bx - 19 * (bx - cx) / right, y2 = by - 19 * (by - cy) / right;

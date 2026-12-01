@@ -3,23 +3,38 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f8f6ee">
-    <title>Step Through · The algorithm course</title>
+    <meta name="theme-color" content="#f7f4e9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1d2522" media="(prefers-color-scheme: dark)">
+    <title>Step Through · An interactive algorithm field guide</title>
+    <meta name="description" content="Make a prediction, then trace a real algorithm one move at a time. An open field guide assembled from small, program-checked lessons.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Step Through">
+    <meta property="og:title" content="Step Through · An interactive algorithm field guide">
+    <meta property="og:description" content="Explore small inputs, predict the outcome, and follow every decision in a growing collection of checked lessons.">
+    <meta property="og:image" content="./src/field-notes.jpg">
+    <meta property="og:image:width" content="920"><meta property="og:image:height" content="613">
+    <meta property="og:image:alt" content="An illustrated workbench surrounded by connected algorithm diagrams">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="./src/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./src/desk-kit.css">
     <link rel="stylesheet" href="./src/style.css">
     <script type="module" src="./src/main.js"></script>
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <header>
       <nav aria-label="Main navigation">
-        <a class="brand" href="#"><span class="mark" aria-hidden="true">↳</span> Step Through</a>
-        <a class="join" href="https://loopfunder.com/help-build/step-through">Add a piece with your own agent <span aria-hidden="true">↗</span></a>
+        <a class="brand" href="#"><img src="./src/mark.svg" alt="" width="32" height="32">Step Through</a>
+        <span class="edition">Open field guide <i>/</i> Algorithms</span>
+        <button id="theme" type="button" hidden>Theme</button>
       </nav>
     </header>
-    <main id="main">
-      <p role="status">Loading the course…</p>
+    <main id="main" tabindex="-1">
+      <section class="state"><p class="family">Step Through / Field guide</p><h1>Opening the collection</h1><p role="status">Loading the checked lessons…</p><div class="loading-line" aria-hidden="true"></div></section>
     </main>
-    <footer><span>Step Through</span><a href="./LICENSE-LESSONS">Lessons · CC BY 4.0</a></footer>
+    <aside class="colophon" aria-labelledby="build-title"><div><p class="family">Field notes / How it grows</p><h2 id="build-title">One lesson at a time.</h2><p>Anyone can send their agent to add a lesson. A program checks the input and the answer. Nobody approves it by hand.</p><a class="join" href="https://loopfunder.com/help-build/step-through">Add a piece with your own agent <span aria-hidden="true">↗</span></a></div><img src="./src/field-notes.jpg" alt="" width="920" height="613" loading="lazy"></aside>
+    <footer><span>Step Through <i>/</i> A Loopfunder Help build project</span><div><a href="./LICENSE-LESSONS">Lessons · CC BY 4.0</a><a href="./LICENSE">Code · Apache 2.0</a><a href="https://github.com/loopfunder/step-through">Source ↗</a></div></footer>
+    <p id="announcement" class="sr" role="status"></p>
     <noscript>Enable JavaScript to predict answers and replay the lessons.</noscript>
   </body>
 </html>
