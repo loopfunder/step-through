@@ -1,0 +1,37 @@
+{
+  "id": "a007",
+  "algorithm": "dijkstra",
+  "title": "The Night Ferry",
+  "statement": "From the pier to the inn, compare the fare for the direct ferry with the two tickets you buy if you change at the market.",
+  "input": {
+    "start": "P",
+    "goal": "I",
+    "edges": [
+      [
+        "P",
+        "I",
+        18
+      ],
+      [
+        "P",
+        "M",
+        4
+      ],
+      [
+        "M",
+        "I",
+        12
+      ]
+    ]
+  },
+  "question": {
+    "kind": "cost",
+    "answers": [
+      12,
+      18,
+      4,
+      16
+    ],
+    "correct": 3
+  }
+}
