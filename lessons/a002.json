@@ -1,0 +1,26 @@
+{
+  "id": "a002",
+  "algorithm": "insertion-sort",
+  "title": "Last through the door",
+  "statement": "One late arrival makes every earlier value move one place to the right.",
+  "input": {
+    "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0
+    ]
+  },
+  "question": {
+    "kind": "last-shifts",
+    "answers": [
+      0,
+      1,
+      5,
+      4
+    ],
+    "correct": 2
+  }
+}

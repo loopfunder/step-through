@@ -1,0 +1,38 @@
+{
+  "id": "a003",
+  "algorithm": "bfs",
+  "title": "Two ways to arrive",
+  "statement": "Two branches meet at the same distance even though the goal enters the queue only once.",
+  "input": {
+    "start": "S",
+    "goal": "T",
+    "edges": [
+      [
+        "S",
+        "A"
+      ],
+      [
+        "S",
+        "B"
+      ],
+      [
+        "A",
+        "T"
+      ],
+      [
+        "B",
+        "T"
+      ]
+    ]
+  },
+  "question": {
+    "kind": "hops",
+    "answers": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "correct": 0
+  }
+}

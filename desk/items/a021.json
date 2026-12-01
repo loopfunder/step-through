@@ -1,0 +1,16 @@
+{
+  "item_id": "a021",
+  "title": "A closer look",
+  "brief": "Binary search. Find a present target on the deepest possible probe. Use exactly 9 array entries. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a021.json. Use a021 as the pull request title.",
+  "acceptance": "Add only lessons/a021.json. Find a present target on the deepest possible probe. Use exactly 9 array entries. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "slot_path": "lessons/a021.json",
+  "check_kind": "auto",
+  "points": 20,
+  "depends_on": [],
+  "spec": {
+    "algorithm": "binary-search",
+    "property": "deep-hit",
+    "target": 1,
+    "size": 9
+  }
+}

@@ -1,0 +1,379 @@
+:root {
+  color-scheme: light;
+  --bg: #f8f6ee;
+  --ink: #183b33;
+  --line: #c6cbbd;
+  --accent: #ac421f;
+  --muted: #50655b;
+  font-family: 'Atkinson Hyperlegible Next','Helvetica Neue',Arial,sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+a {
+  color: inherit;
+}
+button,
+summary {
+  font: inherit;
+  cursor: pointer;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button {
+  color: inherit;
+}
+nav,
+main,
+footer {
+  width: min(1160px,calc(100% - 64px));
+  margin: auto;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+nav,
+footer,
+.section-head,
+.card-foot,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+nav {
+  min-height: 76px;
+}
+.brand,
+.join,
+.back,
+.card {
+  text-decoration: none;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 750;
+  letter-spacing: -1.1px;
+  font-size: 24px;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: #fffdf3;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  font-family: monospace;
+}
+.join,
+.back,
+.restart {
+  font-size: 14px;
+  font-weight: 600;
+}
+.join span {
+  margin-left: 5px;
+  color: var(--accent);
+}
+.join:hover,
+.back:hover,
+.restart:hover {
+  text-decoration: underline;
+}
+.intro {
+  padding: 66px 0 50px;
+}
+.intro h1,
+.lesson-title {
+  font: normal clamp(44px,7vw,92px)/1.02 'Instrument Serif',Georgia,serif;
+  letter-spacing: -.058em;
+}
+.lead {
+  font-size: clamp(17px,2vw,21px);
+  line-height: 1.5;
+  max-width: 590px;
+  color: var(--muted);
+  margin-top: 18px;
+}
+.section-head {
+  border-top: 1.5px solid var(--ink);
+  padding: 18px 0;
+}
+.section-head h2,
+.input-panel h2,
+.panel h2 {
+  font-size: 21px;
+  letter-spacing: -.6px;
+}
+.meta,
+.family,
+.letter,
+.cell,
+.plate text {
+  font-family: 'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+.meta,
+.by {
+  font-size: 13px;
+  color: var(--muted);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(280px,100%),1fr));
+  gap: 20px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #fffdf6;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.card:hover {
+  border-color: var(--ink);
+}
+.plate {
+  padding: 14px;
+  background-color: #edf1e7;
+  background-image: radial-gradient(#748b7440 .9px,transparent 1px);
+  background-size: 12px 12px;
+  display: grid;
+  place-items: center;
+}
+.plate.insertion-sort,
+.plate.interval-schedule {
+  background-color: #f5e8d7;
+}
+.plate.bfs,
+.plate.binary-search {
+  background-color: #e3eced;
+}
+.plate svg {
+  width: 100%;
+  max-height: 240px;
+  display: block;
+}
+.card-info {
+  padding: 22px 22px 18px;
+  flex: 1;
+}
+.family {
+  font-size: 11px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font-weight: bold;
+}
+.card h3 {
+  font: normal 30px/1.15 'Instrument Serif',Georgia,serif;
+  letter-spacing: -.05em;
+  margin: 8px 0 14px;
+}
+.card h3,
+.lesson-title,
+.by,
+.takeaway {
+  overflow-wrap: anywhere;
+}
+.card-foot {
+  border-top: 1px solid var(--line);
+  padding: 12px 21px;
+}
+.go {
+  font-size: 19px;
+}
+.by {
+  line-height: 1.5;
+}
+footer {
+  margin-top: 64px;
+  padding: 22px 0 32px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.lesson-intro {
+  padding: 30px 0;
+}
+.back {
+  display: inline-block;
+  padding: 8px 0;
+}
+.lesson-intro .family {
+  margin: 25px 0 8px;
+}
+.lesson-title {
+  font-size: clamp(40px,6vw,75px);
+  margin-bottom: 12px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.input-panel,
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffdf6;
+  min-width: 0;
+}
+.input-panel h2,
+.input-panel details {
+  padding: 18px 22px;
+}
+.input-text,
+.move,
+.takeaway {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 12px 0;
+}
+.panel {
+  padding: 24px;
+}
+.panel .question {
+  font: normal 29px/1.18 'Instrument Serif',Georgia,serif;
+  letter-spacing: -.03em;
+  margin: 12px 0 24px;
+}
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.answer,
+.controls button,
+main > button {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  min-height: 44px;
+}
+.answer {
+  text-align: left;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.answer:hover,
+.controls button:hover:enabled {
+  background: #e7ede0;
+  border-color: var(--ink);
+}
+.letter {
+  font-size: 12px;
+  color: var(--muted);
+}
+.feedback {
+  font-weight: bold;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.current {
+  padding: 18px 0;
+}
+.cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.cell {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 5px 7px;
+  font-size: 14px;
+}
+.cell.active {
+  background: var(--ink);
+  color: white;
+  font-weight: bold;
+}
+.takeaway {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.controls {
+  justify-content: start;
+  gap: 8px;
+}
+.controls button:disabled {
+  opacity: .5;
+}
+.restart {
+  background: transparent;
+  border: 0;
+  padding: 14px 0 0;
+}
+@media (max-width:700px) {
+  nav,
+  main,
+  footer {
+    width: calc(100% - 36px);
+  }
+  nav {
+    min-height: 65px;
+  }
+  .brand {
+    font-size: 19px;
+    gap: 6px;
+  }
+  .mark {
+    width: 29px;
+    height: 29px;
+  }
+  .join {
+    max-width: 140px;
+    font-size: 12px;
+    text-align: right;
+  }
+  .intro {
+    padding: 44px 0 35px;
+  }
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .grid {
+    gap: 16px;
+  }
+  .lesson-intro {
+    padding: 18px 0;
+  }
+  .lesson-intro .family {
+    margin-top: 15px;
+  }
+  .input-panel .plate svg {
+    max-height: 170px;
+  }
+  .panel {
+    padding: 18px;
+  }
+  footer {
+    margin-top: 38px;
+  }
+}

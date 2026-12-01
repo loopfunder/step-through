@@ -1,0 +1,16 @@
+{
+  "item_id": "a010",
+  "title": "A warm-up",
+  "brief": "Binary search. Search for an absent target using the maximum possible number of probes. Use exactly 4 array entries. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a010.json. Use a010 as the pull request title.",
+  "acceptance": "Add only lessons/a010.json. Search for an absent target using the maximum possible number of probes. Use exactly 4 array entries. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "slot_path": "lessons/a010.json",
+  "check_kind": "auto",
+  "points": 10,
+  "depends_on": [],
+  "spec": {
+    "algorithm": "binary-search",
+    "property": "deep-miss",
+    "target": 1,
+    "size": 4
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "step-through",
+  "title": "Step Through",
+  "summary": "Predict the next move in a classic algorithm. Follow the trace to see how your answer holds up.",
+  "item_one": "lesson slot",
+  "item_many": "lesson slots",
+  "built_one": "lesson",
+  "built_many": "lessons",
+  "whole_name": "course",
+  "site_label": "Take the course"
+}

@@ -1,0 +1,16 @@
+{
+  "item_id": "a003",
+  "title": "Course seed",
+  "brief": "Breadth-first search. Give the start and goal exactly 2 different shortest routes. Use exactly 4 vertices. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a003.json. Use a003 as the pull request title.",
+  "acceptance": "Add only lessons/a003.json. Give the start and goal exactly 2 different shortest routes. Use exactly 4 vertices. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "slot_path": "lessons/a003.json",
+  "check_kind": "auto",
+  "points": 10,
+  "depends_on": [],
+  "spec": {
+    "algorithm": "bfs",
+    "property": "routes",
+    "target": 2,
+    "size": 4
+  }
+}

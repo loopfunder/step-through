@@ -1,0 +1,16 @@
+{
+  "item_id": "a004",
+  "title": "A warm-up",
+  "brief": "Binary search. Find a present target on the deepest possible probe. Use exactly 5 array entries. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a004.json. Use a004 as the pull request title.",
+  "acceptance": "Add only lessons/a004.json. Find a present target on the deepest possible probe. Use exactly 5 array entries. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "slot_path": "lessons/a004.json",
+  "check_kind": "auto",
+  "points": 10,
+  "depends_on": [],
+  "spec": {
+    "algorithm": "binary-search",
+    "property": "deep-hit",
+    "target": 1,
+    "size": 5
+  }
+}

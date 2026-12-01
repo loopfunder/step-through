@@ -1,0 +1,16 @@
+{
+  "item_id": "a008",
+  "title": "A warm-up",
+  "brief": "Union-find. Make exactly 1 distinct pairs join vertices that already share a group. Use exactly 4 pairs. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a008.json. Use a008 as the pull request title.",
+  "acceptance": "Add only lessons/a008.json. Make exactly 1 distinct pairs join vertices that already share a group. Use exactly 4 pairs. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "slot_path": "lessons/a008.json",
+  "check_kind": "auto",
+  "points": 10,
+  "depends_on": [],
+  "spec": {
+    "algorithm": "union-find",
+    "property": "redundant",
+    "target": 1,
+    "size": 4
+  }
+}

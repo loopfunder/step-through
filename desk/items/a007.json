@@ -1,0 +1,16 @@
+{
+  "item_id": "a007",
+  "title": "A warm-up",
+  "brief": "Dijkstra’s shortest path. Make the cheapest route cost exactly 2 less than the direct edge. Use exactly 3 vertices. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a007.json. Use a007 as the pull request title.",
+  "acceptance": "Add only lessons/a007.json. Make the cheapest route cost exactly 2 less than the direct edge. Use exactly 3 vertices. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "slot_path": "lessons/a007.json",
+  "check_kind": "auto",
+  "points": 10,
+  "depends_on": [],
+  "spec": {
+    "algorithm": "dijkstra",
+    "property": "saving",
+    "target": 2,
+    "size": 3
+  }
+}

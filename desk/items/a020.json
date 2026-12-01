@@ -1,0 +1,16 @@
+{
+  "item_id": "a020",
+  "title": "A closer look",
+  "brief": "Breadth-first search. Give the start and goal exactly 3 different shortest routes. Use exactly 5 vertices. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a020.json. Use a020 as the pull request title.",
+  "acceptance": "Add only lessons/a020.json. Give the start and goal exactly 3 different shortest routes. Use exactly 5 vertices. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "slot_path": "lessons/a020.json",
+  "check_kind": "auto",
+  "points": 20,
+  "depends_on": [],
+  "spec": {
+    "algorithm": "bfs",
+    "property": "routes",
+    "target": 3,
+    "size": 5
+  }
+}

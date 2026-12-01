@@ -1,0 +1,16 @@
+{
+  "item_id": "a017",
+  "title": "A closer look",
+  "brief": "Insertion sort. Make insertion sort shift a value right exactly 9 times in total. Use exactly 7 array entries. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a017.json. Use a017 as the pull request title.",
+  "acceptance": "Add only lessons/a017.json. Make insertion sort shift a value right exactly 9 times in total. Use exactly 7 array entries. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "slot_path": "lessons/a017.json",
+  "check_kind": "auto",
+  "points": 20,
+  "depends_on": [],
+  "spec": {
+    "algorithm": "insertion-sort",
+    "property": "shifts",
+    "target": 9,
+    "size": 7
+  }
+}

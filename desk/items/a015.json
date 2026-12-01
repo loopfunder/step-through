@@ -1,0 +1,16 @@
+{
+  "item_id": "a015",
+  "title": "A closer look",
+  "brief": "Union-find. Make exactly 2 distinct pairs join vertices that already share a group. Use exactly 6 pairs. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a015.json. Use a015 as the pull request title.",
+  "acceptance": "Add only lessons/a015.json. Make exactly 2 distinct pairs join vertices that already share a group. Use exactly 6 pairs. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "slot_path": "lessons/a015.json",
+  "check_kind": "auto",
+  "points": 20,
+  "depends_on": [],
+  "spec": {
+    "algorithm": "union-find",
+    "property": "redundant",
+    "target": 2,
+    "size": 6
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "item_id": "a029",
+  "title": "A challenge",
+  "brief": "Insertion sort. Make insertion sort shift a value right exactly 38 times in total. Use exactly 12 array entries. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a029.json. Use a029 as the pull request title.",
+  "acceptance": "Add only lessons/a029.json. Make insertion sort shift a value right exactly 38 times in total. Use exactly 12 array entries. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "slot_path": "lessons/a029.json",
+  "check_kind": "auto",
+  "points": 30,
+  "depends_on": [],
+  "spec": {
+    "algorithm": "insertion-sort",
+    "property": "shifts",
+    "target": 38,
+    "size": 12
+  }
+}

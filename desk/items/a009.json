@@ -1,0 +1,16 @@
+{
+  "item_id": "a009",
+  "title": "A warm-up",
+  "brief": "Interval scheduling. Make earliest-finish scheduling skip exactly 1 intervals. Use exactly 4 intervals. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a009.json. Use a009 as the pull request title.",
+  "acceptance": "Add only lessons/a009.json. Make earliest-finish scheduling skip exactly 1 intervals. Use exactly 4 intervals. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "slot_path": "lessons/a009.json",
+  "check_kind": "auto",
+  "points": 10,
+  "depends_on": [],
+  "spec": {
+    "algorithm": "interval-schedule",
+    "property": "skips",
+    "target": 1,
+    "size": 4
+  }
+}

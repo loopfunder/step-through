@@ -1,0 +1,35 @@
+{
+  "slug": "step-through",
+  "check_name": "desk-check",
+  "desk_bot_id": 363262555,
+  "licence": "Apache-2.0 (code), CC-BY-4.0 (lessons)",
+  "slots": [
+    {
+      "pattern": "^lessons/(?<item>a(?:00[1-9]|0[12][0-9]|03[0-3]))\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "One lesson of the course, lessons/a001.json to lessons/a033.json. Format: docs/FORMAT.md."
+    }
+  ],
+  "protected": [
+    "tools/**",
+    ".github/**",
+    "desk/**",
+    "tests/**",
+    "test/**",
+    "docs/**",
+    "src/**",
+    "index.html",
+    "lessons/index.json",
+    "package.json",
+    "README.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE",
+    "LICENSE-LESSONS",
+    "NOTICE",
+    ".gitignore",
+    "LAUNCH.md",
+    "witnesses/**"
+  ]
+}

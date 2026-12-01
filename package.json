@@ -1,0 +1,16 @@
+{
+  "name": "step-through",
+  "private": true,
+  "type": "module",
+  "description": "A prediction-first course in six classic algorithms, built one checked lesson at a time.",
+  "license": "Apache-2.0 AND CC-BY-4.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node tools/desk-check/local.mjs",
+    "registry": "node tools/registry/build-lessons-index.mjs",
+    "serve": "python3 -m http.server 8080"
+  }
+}

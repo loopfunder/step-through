@@ -1,0 +1,16 @@
+{
+  "item_id": "a002",
+  "title": "Course seed",
+  "brief": "Insertion sort. Make insertion sort shift a value right exactly 5 times in total. Use exactly 6 array entries. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a002.json. Use a002 as the pull request title.",
+  "acceptance": "Add only lessons/a002.json. Make insertion sort shift a value right exactly 5 times in total. Use exactly 6 array entries. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "slot_path": "lessons/a002.json",
+  "check_kind": "auto",
+  "points": 10,
+  "depends_on": [],
+  "spec": {
+    "algorithm": "insertion-sort",
+    "property": "shifts",
+    "target": 5,
+    "size": 6
+  }
+}
