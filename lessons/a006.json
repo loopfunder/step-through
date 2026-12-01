@@ -1,0 +1,42 @@
+{
+  "id": "a006",
+  "algorithm": "bfs",
+  "title": "Two Doors, One Exit",
+  "statement": "Two routes meet at R and share the same last edge to the exit.",
+  "input": {
+    "start": "S",
+    "goal": "T",
+    "edges": [
+      [
+        "S",
+        "K"
+      ],
+      [
+        "S",
+        "M"
+      ],
+      [
+        "K",
+        "R"
+      ],
+      [
+        "M",
+        "R"
+      ],
+      [
+        "R",
+        "T"
+      ]
+    ]
+  },
+  "question": {
+    "kind": "hops",
+    "answers": [
+      2,
+      4,
+      1,
+      3
+    ],
+    "correct": 3
+  }
+}
