@@ -1,0 +1,8 @@
+{
+  "id": "a005",
+  "algorithm": "insertion-sort",
+  "title": "Stop at the Twin",
+  "statement": "The last key shifts the larger value but stops at its equal, so the two equal keys keep their original order.",
+  "input": { "values": [12, -5, 28, 12] },
+  "question": { "kind": "last-shifts", "answers": [2, 0, 1, 3], "correct": 2 }
+}
