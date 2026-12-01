@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 const { run } = await import('../src/algorithms.js');
-const { checkLesson } = await import('../tools/desk-check/lesson.mjs');
+const { checkOriginalLesson: checkLesson } = await import('../tools/desk-check/lesson.mjs');
 
 // Probes taken from a tree of all search pivots, without following the query.
 function probeTree(values, target) {

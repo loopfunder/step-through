@@ -1,0 +1,32 @@
+{
+  "id": "a029",
+  "title": "The last long crossing",
+  "statement": "The last key crosses eight larger values, while earlier keys account for the rest of the shifts.",
+  "algorithm": "insertion-sort",
+  "input": {
+    "values": [
+      8,
+      6,
+      12,
+      1,
+      9,
+      5,
+      11,
+      2,
+      10,
+      3,
+      7,
+      4
+    ]
+  },
+  "question": {
+    "kind": "last-shifts",
+    "answers": [
+      8,
+      7,
+      5,
+      3
+    ],
+    "correct": 0
+  }
+}

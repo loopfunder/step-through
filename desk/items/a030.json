@@ -1,16 +1,39 @@
 {
   "item_id": "a030",
-  "title": "A challenge",
-  "brief": "Breadth-first search. Give the start and goal exactly 4 different shortest routes. Use exactly 6 vertices. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a030.json. Use a030 as the pull request title.",
-  "acceptance": "Add only lessons/a030.json. Give the start and goal exactly 4 different shortest routes. Use exactly 6 vertices. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "title": "Four routes through six vertices",
+  "brief": "Distribute four shortest walks over just six vertices. Let the queue show how a count assembled upstream can contribute more than one route at the goal. Showcase requirements. Use exactly 6 vertices. Give the start and goal exactly 4 different shortest routes. Build a trace of at least 15 moves. Show at least 4 different vertex roles, counted by incoming and outgoing edge counts. Mark the correct answer. Ground all three wrong choices in this input. Reach 20% decision distance from family neighbours, or their minimum if higher. Read docs/FORMAT.md and docs/QUALITY.md. Check with node tools/desk-check/local.mjs lessons/a030.json. Use a030 as the pull request title.",
+  "acceptance": "Add only lessons/a030.json. Showcase requirements. Use exactly 6 vertices. Give the start and goal exactly 4 different shortest routes. Build a trace of at least 15 moves. Show at least 4 different vertex roles, counted by incoming and outgoing edge counts. Mark the correct answer. Ground all three wrong choices in this input. Reach 20% decision distance from family neighbours, or their minimum if higher. Supply four distinct answers. The local check must print ACCEPTED.",
   "slot_path": "lessons/a030.json",
   "check_kind": "auto",
-  "points": 30,
+  "points": 6,
   "depends_on": [],
   "spec": {
     "algorithm": "bfs",
     "property": "routes",
     "target": 4,
-    "size": 6
+    "size": 6,
+    "quality": {
+      "moves": 15,
+      "grounded": 3,
+      "variety": 4,
+      "distance": 20
+    }
+  },
+  "detail": {
+    "summary": "Distribute four shortest walks over just six vertices. Let the queue show how a count assembled upstream can contribute more than one route at the goal.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 32,
+      "model": "heavy",
+      "why": "Draw a directed map, count shortest approaches at each merge and check the queue order."
+    },
+    "preview": "thumbs/slot-a030.svg",
+    "needs": [
+      "Use exactly 6 vertices. Give the start and goal exactly 4 different shortest routes.",
+      "Build a trace of at least 15 moves.",
+      "Show at least 4 different vertex roles, counted by incoming and outgoing edge counts.",
+      "Mark the correct answer. Ground all three wrong choices in this input.",
+      "Reach 20% decision distance from family neighbours, or their minimum if higher."
+    ]
   }
 }

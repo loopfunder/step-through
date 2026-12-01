@@ -624,3 +624,23 @@ summary {
     margin-top: 6px;
   }
 }
+.thumbnail {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 220 / 124;
+  border-radius: 7px 7px 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.workshop { margin-top: 44px; }
+.workshop .card-info { display: flex; flex-direction: column; flex: 1; align-items: start; }
+.brief-summary, .notebook p, .trace-result { line-height: 1.5; }
+.workshop .meta { margin: 12px 0; }
+.workshop details { margin: 0 0 12px; }
+.workshop ul { padding-left: 20px; line-height: 1.45; }
+.workshop .join { margin-top: auto; }
+.notebook { padding: 18px 24px 24px; border-top: 1px solid var(--line); }
+.notebook h2 { padding: 0 0 8px; }
+.trace-result { margin-top: 10px; color: var(--muted); }
+.teaching-note { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.teaching-note p { margin: 10px 0; line-height: 1.5; }

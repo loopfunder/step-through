@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, 
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { checkLesson, loadExisting, parseLesson } from '../tools/desk-check/lesson.mjs';
+import { checkLesson, checkOriginalLesson, loadExisting, parseLesson } from '../tools/desk-check/lesson.mjs';
 
 const kinds = {
   'binary-search': 'last-probe',
@@ -218,10 +218,10 @@ for (const algorithm of Object.keys(oracle)) {
         ...doc, question: { ...doc.question, correct: (doc.question.correct + 1) % 4 },
       }), doc.id), /marked answer is wrong/);
       if (expected.metrics[spec.property] === spec.target) {
-        assert.equal(checkLesson(encode(doc), doc.id, spec).result.answer, expected.answer);
+        assert.equal(checkOriginalLesson(encode(doc), doc.id, spec).result.answer, expected.answer);
         matches++;
       }
-      assert.throws(() => checkLesson(encode(doc), doc.id, { ...spec, target: spec.target + 1 }), /slot requires/);
+      assert.throws(() => checkOriginalLesson(encode(doc), doc.id, { ...spec, target: spec.target + 1 }), /slot requires/);
       wrongTargets++;
     }
     assert.ok(signatures.size >= 125);
@@ -230,7 +230,7 @@ for (const algorithm of Object.keys(oracle)) {
   });
 }
 
-test('all official seeds and passing witnesses agree with the independent judgement and copy catalogue', () => {
+test('all official seeds and original launch witnesses agree with the independent judgement and copy catalogue', () => {
   const existing = [];
   const count = existsSync(new URL('../witnesses/build.mjs', import.meta.url)) ? 33 : 3;
   for (let n = 1; n <= count; n++) {
@@ -239,8 +239,10 @@ test('all official seeds and passing witnesses agree with the independent judgem
     const expected = oracle[doc.algorithm](doc.input);
     assert.equal(expected.metrics[spec.property], spec.target, id);
     assert.equal(doc.question.answers[doc.question.correct], expected.answer, id);
-    const { key } = checkLesson(encode(doc), id, spec, existing);
-    existing.push({ key, name: id + '.json' });
+    const { quality, ...launchSpec } = spec;
+    const check = n <= 3 ? checkLesson : checkOriginalLesson;
+    const { key, profile } = check(encode(doc), id, n <= 3 ? spec : launchSpec, existing);
+    existing.push({ key, profile, name: id + '.json' });
   }
 });
 
@@ -438,11 +440,11 @@ test('documented equivalences reject disguised seeds and matching lessons in eac
       { intervals: [[80, 99], [8, 80], [3, 17], [0, 8]] },
       { intervals: [[0, 2], [1, 5], [2, 5], [5, 6]] }],
   ]) {
-    const key = checkLesson(encode(specimen(algorithm, original).doc), 'a004', specimen(algorithm, original).spec).key;
+    const key = checkOriginalLesson(encode(specimen(algorithm, original).doc), 'a004', specimen(algorithm, original).spec).key;
     const existing = [{ key, name: 'a033.json' }];
     const comparable = (input) => {
       const { doc, spec } = specimen(algorithm, input);
-      return () => checkLesson(encode(doc), doc.id, spec, existing);
+      return () => checkOriginalLesson(encode(doc), doc.id, spec, existing);
     };
     assert.throws(comparable(disguised), /copy of lessons\/a033/);
     assert.doesNotThrow(comparable(distinct));

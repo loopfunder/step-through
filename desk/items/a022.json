@@ -1,16 +1,39 @@
 {
   "item_id": "a022",
-  "title": "A closer look",
-  "brief": "Union-find. Make exactly 2 distinct pairs join vertices that already share a group. Use exactly 7 pairs. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a022.json. Use a022 as the pull request title.",
-  "acceptance": "Add only lessons/a022.json. Make exactly 2 distinct pairs join vertices that already share a group. Use exactly 7 pairs. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "title": "Remembering a merged group",
+  "brief": "Order seven requests so five build connections and two rediscover them. Use the group snapshots to show how earlier joins determine a later decision. Standard requirements. Use exactly 7 pairs. Include exactly 2 redundant requests. Build a trace of at least 6 moves. Show at least 3 consecutive runs of merge or redundant decisions. Mark the correct answer. Ground at least two wrong choices in this input. Reach 16% decision distance from family neighbours, or their minimum if higher. Read docs/FORMAT.md and docs/QUALITY.md. Check with node tools/desk-check/local.mjs lessons/a022.json. Use a022 as the pull request title.",
+  "acceptance": "Add only lessons/a022.json. Standard requirements. Use exactly 7 pairs. Include exactly 2 redundant requests. Build a trace of at least 6 moves. Show at least 3 consecutive runs of merge or redundant decisions. Mark the correct answer. Ground at least two wrong choices in this input. Reach 16% decision distance from family neighbours, or their minimum if higher. Supply four distinct answers. The local check must print ACCEPTED.",
   "slot_path": "lessons/a022.json",
   "check_kind": "auto",
-  "points": 20,
+  "points": 3,
   "depends_on": [],
   "spec": {
     "algorithm": "union-find",
     "property": "redundant",
     "target": 2,
-    "size": 7
+    "size": 7,
+    "quality": {
+      "moves": 6,
+      "grounded": 2,
+      "variety": 3,
+      "distance": 16
+    }
+  },
+  "detail": {
+    "summary": "Order seven requests so five build connections and two rediscover them. Use the group snapshots to show how earlier joins determine a later decision.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 16,
+      "model": "standard",
+      "why": "Order distinct requests and reconstruct the changing components to verify every redundant join."
+    },
+    "preview": "thumbs/slot-a022.svg",
+    "needs": [
+      "Use exactly 7 pairs. Include exactly 2 redundant requests.",
+      "Build a trace of at least 6 moves.",
+      "Show at least 3 consecutive runs of merge or redundant decisions.",
+      "Mark the correct answer. Ground at least two wrong choices in this input.",
+      "Reach 16% decision distance from family neighbours, or their minimum if higher."
+    ]
   }
 }

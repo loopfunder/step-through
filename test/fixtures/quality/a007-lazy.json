@@ -1,0 +1,37 @@
+{
+  "id": "a007",
+  "title": "Equal fares",
+  "statement": "Two connecting edges cost less than the direct journey.",
+  "algorithm": "dijkstra",
+  "input": {
+    "start": "S",
+    "goal": "T",
+    "edges": [
+      [
+        "S",
+        "T",
+        8
+      ],
+      [
+        "S",
+        "M",
+        3
+      ],
+      [
+        "M",
+        "T",
+        3
+      ]
+    ]
+  },
+  "question": {
+    "kind": "cost",
+    "answers": [
+      3,
+      8,
+      6,
+      1
+    ],
+    "correct": 2
+  }
+}

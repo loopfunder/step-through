@@ -96,3 +96,12 @@ test(historyMode+': a lesson never removed keeps its only adder, and a missing f
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test('an empty catalogue offers each contribution slot and reserves every seed', () => {
+  const {seedIds} = JSON.parse(readFileSync(new URL('../desk/kit.json',import.meta.url)));
+  const {open} = buildLessonsIndex([]);
+  const ids = open.map(slot=>slot.id);
+  assert.equal(ids.length,33-seedIds.length);
+  assert.equal(ids.some(id=>seedIds.includes(id)),false);
+  assert.equal(new Set(ids).size,ids.length);
+});

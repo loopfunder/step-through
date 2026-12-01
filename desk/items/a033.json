@@ -1,16 +1,39 @@
 {
   "item_id": "a033",
-  "title": "A challenge",
-  "brief": "Interval scheduling. Make earliest-finish scheduling skip exactly 7 intervals. Use exactly 12 intervals. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a033.json. Use a033 as the pull request title.",
-  "acceptance": "Add only lessons/a033.json. Make earliest-finish scheduling skip exactly 7 intervals. Use exactly 12 intervals. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "title": "Five places in twelve intervals",
+  "brief": "Choose twelve intervals from which earliest finish selects five. Across seven skipped candidates, make the changing finish boundary something the reader can follow by eye. Showcase requirements. Use exactly 12 intervals. Make earliest-finish scheduling skip exactly 7 intervals. Build a trace of at least 10 moves. Show at least 4 consecutive runs of select or skip decisions. Mark the correct answer. Ground all three wrong choices in this input. Reach 20% decision distance from family neighbours, or their minimum if higher. Read docs/FORMAT.md and docs/QUALITY.md. Check with node tools/desk-check/local.mjs lessons/a033.json. Use a033 as the pull request title.",
+  "acceptance": "Add only lessons/a033.json. Showcase requirements. Use exactly 12 intervals. Make earliest-finish scheduling skip exactly 7 intervals. Build a trace of at least 10 moves. Show at least 4 consecutive runs of select or skip decisions. Mark the correct answer. Ground all three wrong choices in this input. Reach 20% decision distance from family neighbours, or their minimum if higher. Supply four distinct answers. The local check must print ACCEPTED.",
   "slot_path": "lessons/a033.json",
   "check_kind": "auto",
-  "points": 30,
+  "points": 6,
   "depends_on": [],
   "spec": {
     "algorithm": "interval-schedule",
     "property": "skips",
     "target": 7,
-    "size": 12
+    "size": 12,
+    "quality": {
+      "moves": 10,
+      "grounded": 3,
+      "variety": 4,
+      "distance": 20
+    }
+  },
+  "detail": {
+    "summary": "Choose twelve intervals from which earliest finish selects five. Across seven skipped candidates, make the changing finish boundary something the reader can follow by eye.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 32,
+      "model": "heavy",
+      "why": "Arrange the endpoints, replay finish order and check which overlaps account for the skips."
+    },
+    "preview": "thumbs/slot-a033.svg",
+    "needs": [
+      "Use exactly 12 intervals. Make earliest-finish scheduling skip exactly 7 intervals.",
+      "Build a trace of at least 10 moves.",
+      "Show at least 4 consecutive runs of select or skip decisions.",
+      "Mark the correct answer. Ground all three wrong choices in this input.",
+      "Reach 20% decision distance from family neighbours, or their minimum if higher."
+    ]
   }
 }

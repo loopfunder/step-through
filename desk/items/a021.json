@@ -1,16 +1,39 @@
 {
   "item_id": "a021",
-  "title": "A closer look",
-  "brief": "Binary search. Find a present target on the deepest possible probe. Use exactly 9 array entries. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a021.json. Use a021 as the pull request title.",
-  "acceptance": "Add only lessons/a021.json. Find a present target on the deepest possible probe. Use exactly 9 array entries. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "title": "The fourth probe finds it",
+  "brief": "Place a present value at the deepest level in nine sorted cells. Invite readers to track the probe indices as the window shrinks to one. Standard requirements. Use exactly 9 array entries. Find a present target on the deepest possible probe. Build a trace of at least 4 moves. Show at least 3 distinct gaps between adjacent values. Mark the correct answer. Ground at least two wrong choices in this input. Reach 16% decision distance from family neighbours, or their minimum if higher. Read docs/FORMAT.md and docs/QUALITY.md. Check with node tools/desk-check/local.mjs lessons/a021.json. Use a021 as the pull request title.",
+  "acceptance": "Add only lessons/a021.json. Standard requirements. Use exactly 9 array entries. Find a present target on the deepest possible probe. Build a trace of at least 4 moves. Show at least 3 distinct gaps between adjacent values. Mark the correct answer. Ground at least two wrong choices in this input. Reach 16% decision distance from family neighbours, or their minimum if higher. Supply four distinct answers. The local check must print ACCEPTED.",
   "slot_path": "lessons/a021.json",
   "check_kind": "auto",
-  "points": 20,
+  "points": 3,
   "depends_on": [],
   "spec": {
     "algorithm": "binary-search",
     "property": "deep-hit",
     "target": 1,
-    "size": 9
+    "size": 9,
+    "quality": {
+      "moves": 4,
+      "grounded": 2,
+      "variety": 3,
+      "distance": 16
+    }
+  },
+  "detail": {
+    "summary": "Place a present value at the deepest level in nine sorted cells. Invite readers to track the probe indices as the window shrinks to one.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 16,
+      "model": "standard",
+      "why": "Trace the inclusive bounds and check which probe indices make believable alternate answers."
+    },
+    "preview": "thumbs/slot-a021.svg",
+    "needs": [
+      "Use exactly 9 array entries. Find a present target on the deepest possible probe.",
+      "Build a trace of at least 4 moves.",
+      "Show at least 3 distinct gaps between adjacent values.",
+      "Mark the correct answer. Ground at least two wrong choices in this input.",
+      "Reach 16% decision distance from family neighbours, or their minimum if higher."
+    ]
   }
 }

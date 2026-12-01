@@ -1,0 +1,32 @@
+{
+  "id": "a029",
+  "title": "All the shifts",
+  "statement": "A late key moves past the larger numbers on its left.",
+  "algorithm": "insertion-sort",
+  "input": {
+    "values": [
+      8,
+      6,
+      12,
+      1,
+      9,
+      5,
+      11,
+      2,
+      10,
+      3,
+      7,
+      4
+    ]
+  },
+  "question": {
+    "kind": "last-shifts",
+    "answers": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "correct": 0
+  }
+}

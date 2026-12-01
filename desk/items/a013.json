@@ -1,16 +1,39 @@
 {
   "item_id": "a013",
-  "title": "A warm-up",
-  "brief": "Interval scheduling. Make earliest-finish scheduling skip exactly 2 intervals. Use exactly 5 intervals. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a013.json. Use a013 as the pull request title.",
-  "acceptance": "Add only lessons/a013.json. Make earliest-finish scheduling skip exactly 2 intervals. Use exactly 5 intervals. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "title": "Two lost appointments",
+  "brief": "Choose five appointments with exactly two rejections in finish order. Ask the learner to carry the last accepted finish across a rejection. Starter requirements. Use exactly 5 intervals. Make earliest-finish scheduling skip exactly 2 intervals. Build a trace of at least 4 moves. Show at least 2 consecutive runs of select or skip decisions. Mark the correct answer. Ground at least one wrong choice in this input. Reach 12% decision distance from family neighbours, or their minimum if higher. Read docs/FORMAT.md and docs/QUALITY.md. Check with node tools/desk-check/local.mjs lessons/a013.json. Use a013 as the pull request title.",
+  "acceptance": "Add only lessons/a013.json. Starter requirements. Use exactly 5 intervals. Make earliest-finish scheduling skip exactly 2 intervals. Build a trace of at least 4 moves. Show at least 2 consecutive runs of select or skip decisions. Mark the correct answer. Ground at least one wrong choice in this input. Reach 12% decision distance from family neighbours, or their minimum if higher. Supply four distinct answers. The local check must print ACCEPTED.",
   "slot_path": "lessons/a013.json",
   "check_kind": "auto",
-  "points": 10,
+  "points": 1,
   "depends_on": [],
   "spec": {
     "algorithm": "interval-schedule",
     "property": "skips",
     "target": 2,
-    "size": 5
+    "size": 5,
+    "quality": {
+      "moves": 4,
+      "grounded": 1,
+      "variety": 2,
+      "distance": 12
+    }
+  },
+  "detail": {
+    "summary": "Choose five appointments with exactly two rejections in finish order. Ask the learner to carry the last accepted finish across a rejection.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 7,
+      "model": "light",
+      "why": "Arrange the endpoints, replay finish order and check which overlaps account for the skips."
+    },
+    "preview": "thumbs/slot-a013.svg",
+    "needs": [
+      "Use exactly 5 intervals. Make earliest-finish scheduling skip exactly 2 intervals.",
+      "Build a trace of at least 4 moves.",
+      "Show at least 2 consecutive runs of select or skip decisions.",
+      "Mark the correct answer. Ground at least one wrong choice in this input.",
+      "Reach 12% decision distance from family neighbours, or their minimum if higher."
+    ]
   }
 }

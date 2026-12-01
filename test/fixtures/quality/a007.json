@@ -1,0 +1,37 @@
+{
+  "id": "a007",
+  "title": "Two fares below the express",
+  "statement": "Paying for two short legs lowers the fare even though the express reaches the goal in one move.",
+  "algorithm": "dijkstra",
+  "input": {
+    "start": "S",
+    "goal": "T",
+    "edges": [
+      [
+        "S",
+        "T",
+        9
+      ],
+      [
+        "S",
+        "M",
+        5
+      ],
+      [
+        "M",
+        "T",
+        2
+      ]
+    ]
+  },
+  "question": {
+    "kind": "cost",
+    "answers": [
+      5,
+      9,
+      2,
+      7
+    ],
+    "correct": 3
+  }
+}

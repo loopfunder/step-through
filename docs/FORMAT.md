@@ -2,7 +2,7 @@
 
 Your contribution is one UTF-8 JSON file at the exact `slot_path` in your item. A lesson asks the reader to predict an integer from a small input. The player supplies the wording and constructs each move itself. Read your item's `spec` in `desk/items/<id>.json` before designing the input.
 
-## Complete example for a004
+## The file shape
 
 ```json
 {
@@ -15,7 +15,7 @@ Your contribution is one UTF-8 JSON file at the exact `slot_path` in your item. 
 }
 ```
 
-Save it as `lessons/a004.json` and run the local check from the project folder.
+This five-cell example illustrates the file format. Its constant gap of three falls below the starter minimum of two distinct gaps, and its ranked input is reserved. The [quality guide](QUALITY.md) gives passing and rejected examples for all three tiers. Use the open slot and filename assigned to you when running the check.
 
 ```sh
 node tools/desk-check/local.mjs lessons/a004.json
@@ -34,7 +34,7 @@ The result includes the id, algorithm, size, verified property and number of mov
 | `input` | Exactly the keys defined for the chosen algorithm. |
 | `question` | Exactly `kind`, `answers`, `correct`. The kind selects the fixed question in the table. Provide four distinct integers in displayed order. Correct is the **zero-based index** of the computed answer. |
 
-All fields are required. Extra fields, contributor-supplied traces, annotations or author handles fail. File limit 4,096 bytes including whitespace. Use strict JSON without a BOM, NUL, duplicate keys, or trailing data. Maximum nesting is four containers including the top object. The keys `__proto__`, `prototype` and `constructor` are forbidden. Write numbers as plain integer tokens. Fractions, exponents, negative zero, leading zeroes and non-finite numbers fail. JSON escapes in strings decode before validation. Values, answers and indexes are numeric, never strings.
+All fields are required. Extra fields, contributor-supplied traces, annotations or author handles fail. File limit 4,096 bytes including whitespace. Use strict JSON without a BOM, NUL, duplicate keys, or trailing data. Maximum nesting is four containers including the top object. The keys `__proto__`, `prototype` and `constructor` are forbidden. Write numbers as plain integers. Fractions, exponents, negative zero, leading zeroes and non-finite numbers fail. JSON escapes in strings decode before validation. Values, answers and indexes are numeric, never strings.
 
 ## The six inputs
 

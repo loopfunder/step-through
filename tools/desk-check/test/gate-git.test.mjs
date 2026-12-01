@@ -89,7 +89,7 @@ function runRest({ root, scratch }, gateStatus, { existing, specs } = {}) {
   for (const [name, text] of Object.entries(existing ?? { 'a001.json': JSON.stringify(BASE_LESSON) })) {
     writeFileSync(join(baseLessons, name), text);
   }
-  for (const [name, text] of Object.entries(specs ?? { 'a002.json': JSON.stringify(A002_ITEM) })) {
+  for (const [name, text] of Object.entries(specs ?? { 'a001.json': JSON.stringify(fixture('desk/items/a001.json')), 'a002.json': JSON.stringify(A002_ITEM) })) {
     writeFileSync(join(baseSpecs, name), text);
   }
   const lesson =

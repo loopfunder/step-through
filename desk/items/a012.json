@@ -1,16 +1,39 @@
 {
   "item_id": "a012",
-  "title": "A warm-up",
-  "brief": "Dijkstra’s shortest path. Make the cheapest route cost exactly 3 less than the direct edge. Use exactly 4 vertices. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a012.json. Use a012 as the pull request title.",
-  "acceptance": "Add only lessons/a012.json. Make the cheapest route cost exactly 3 less than the direct edge. Use exactly 4 vertices. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "title": "The three-unit saving",
+  "brief": "Price a four-stop map so that the cheapest journey saves three against going straight through. Give the direct quote and the route that replaces it a visible role in the prediction. Starter requirements. Use exactly 4 vertices. Make the cheapest route cost exactly 3 less than the direct edge. Build a trace of at least 6 moves. Show at least 3 different examined edge costs. Mark the correct answer. Ground at least one wrong choice in this input. Reach 12% decision distance from family neighbours, or their minimum if higher. Read docs/FORMAT.md and docs/QUALITY.md. Check with node tools/desk-check/local.mjs lessons/a012.json. Use a012 as the pull request title.",
+  "acceptance": "Add only lessons/a012.json. Starter requirements. Use exactly 4 vertices. Make the cheapest route cost exactly 3 less than the direct edge. Build a trace of at least 6 moves. Show at least 3 different examined edge costs. Mark the correct answer. Ground at least one wrong choice in this input. Reach 12% decision distance from family neighbours, or their minimum if higher. Supply four distinct answers. The local check must print ACCEPTED.",
   "slot_path": "lessons/a012.json",
   "check_kind": "auto",
-  "points": 10,
+  "points": 1,
   "depends_on": [],
   "spec": {
     "algorithm": "dijkstra",
     "property": "saving",
     "target": 3,
-    "size": 4
+    "size": 4,
+    "quality": {
+      "moves": 6,
+      "grounded": 1,
+      "variety": 3,
+      "distance": 12
+    }
+  },
+  "detail": {
+    "summary": "Price a four-stop map so that the cheapest journey saves three against going straight through. Give the direct quote and the route that replaces it a visible role in the prediction.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 7,
+      "model": "light",
+      "why": "Compare complete route costs, then adjust competing legs and test the settlement order."
+    },
+    "preview": "thumbs/slot-a012.svg",
+    "needs": [
+      "Use exactly 4 vertices. Make the cheapest route cost exactly 3 less than the direct edge.",
+      "Build a trace of at least 6 moves.",
+      "Show at least 3 different examined edge costs.",
+      "Mark the correct answer. Ground at least one wrong choice in this input.",
+      "Reach 12% decision distance from family neighbours, or their minimum if higher."
+    ]
   }
 }

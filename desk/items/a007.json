@@ -1,16 +1,39 @@
 {
   "item_id": "a007",
-  "title": "A warm-up",
-  "brief": "Dijkstra’s shortest path. Make the cheapest route cost exactly 2 less than the direct edge. Use exactly 3 vertices. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a007.json. Use a007 as the pull request title.",
-  "acceptance": "Add only lessons/a007.json. Make the cheapest route cost exactly 2 less than the direct edge. Use exactly 3 vertices. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "title": "Price the detour",
+  "brief": "Give a three-stop journey a transfer that saves two over the direct edge. The small network lets a reader price both routes before seeing the queue. Starter requirements. Use exactly 3 vertices. Make the cheapest route cost exactly 2 less than the direct edge. Build a trace of at least 6 moves. Show at least 3 different examined edge costs. Mark the correct answer. Ground at least one wrong choice in this input. Reach 12% decision distance from family neighbours, or their minimum if higher. Read docs/FORMAT.md and docs/QUALITY.md. Check with node tools/desk-check/local.mjs lessons/a007.json. Use a007 as the pull request title.",
+  "acceptance": "Add only lessons/a007.json. Starter requirements. Use exactly 3 vertices. Make the cheapest route cost exactly 2 less than the direct edge. Build a trace of at least 6 moves. Show at least 3 different examined edge costs. Mark the correct answer. Ground at least one wrong choice in this input. Reach 12% decision distance from family neighbours, or their minimum if higher. Supply four distinct answers. The local check must print ACCEPTED.",
   "slot_path": "lessons/a007.json",
   "check_kind": "auto",
-  "points": 10,
+  "points": 1,
   "depends_on": [],
   "spec": {
     "algorithm": "dijkstra",
     "property": "saving",
     "target": 2,
-    "size": 3
+    "size": 3,
+    "quality": {
+      "moves": 6,
+      "grounded": 1,
+      "variety": 3,
+      "distance": 12
+    }
+  },
+  "detail": {
+    "summary": "Give a three-stop journey a transfer that saves two over the direct edge. The small network lets a reader price both routes before seeing the queue.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 7,
+      "model": "light",
+      "why": "Compare complete route costs, then adjust competing legs and test the settlement order."
+    },
+    "preview": "thumbs/slot-a007.svg",
+    "needs": [
+      "Use exactly 3 vertices. Make the cheapest route cost exactly 2 less than the direct edge.",
+      "Build a trace of at least 6 moves.",
+      "Show at least 3 different examined edge costs.",
+      "Mark the correct answer. Ground at least one wrong choice in this input.",
+      "Reach 12% decision distance from family neighbours, or their minimum if higher."
+    ]
   }
 }

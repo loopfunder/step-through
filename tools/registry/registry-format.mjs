@@ -23,7 +23,8 @@ import { loadProject } from '../desk-check/lib/common.mjs';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkLesson, loadSpec } from '../desk-check/lesson.mjs';
+import { readItems, writeThumbs } from '../make-thumbs.mjs';
+import { checkPublishedLesson, loadSpec } from '../desk-check/lesson.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export { handleFrom, parseLog } from './history.mjs';
@@ -35,20 +36,28 @@ export function authorFrom(record) {
 // a trusted maintenance change accidentally invalidates a lesson or its slot.
 export function buildLessonsIndex(entries) {
   const lessons = [], existing = [];
+  const items = readItems();
+  const itemsById = new Map(items.map(item => [item.item_id, item]));
   for (const e of [...entries].sort((a, b) => a.file.localeCompare(b.file))) {
     const id = e.file.slice(0, -5);
     const spec = loadSpec(join(ROOT, 'desk/items'), id);
-    const { doc, result, key } = checkLesson(e.text, id, spec, existing);
-    existing.push({ key, name: e.file });
+    const { doc, result, key, profile } = checkPublishedLesson(e.text, id, spec, existing, ROOT);
+    existing.push({ key, profile, name: e.file });
     lessons.push({
       ...doc,
       author: authorFrom(e) ??
         (e.offline && ['a001', 'a002', 'a003'].includes(id) ? 'Step Through editors' : 'unknown'),
+      preview: `thumbs/${id}.svg`,
+      tier: itemsById.get(id).detail.tier,
       moves: result.trace.length,
       size: spec.size,
     });
   }
-  return { version: 1, generated_by: 'tools/registry/build-lessons-index.mjs', lessons };
+  const reserved = JSON.parse(readFileSync(join(ROOT,'desk/kit.json'),'utf8')).seedIds;
+  const occupied = new Set([...reserved, ...lessons.map(l => l.id)]);
+  const open = items.filter(item => !occupied.has(item.item_id))
+    .map(({item_id, title, spec, detail}) => ({id:item_id, title, algorithm:spec.algorithm, ...detail}));
+  return { version: 1, generated_by: 'tools/registry/build-lessons-index.mjs', lessons, open };
 }
 
 export function serialize(index) {
@@ -68,6 +77,7 @@ export function main() {
     ...(process.argv.includes('--offline') ? { offline: true } : addedBy(file)),
   }));
   const index = buildLessonsIndex(entries);
+  writeThumbs(readItems(), index.lessons, undefined, process.argv.includes('--check'));
   const next = serialize(index);
   const target = join(dir, 'index.json');
   let prev = '';

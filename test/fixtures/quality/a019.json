@@ -1,0 +1,48 @@
+{
+  "id": "a019",
+  "title": "Room at the bell",
+  "statement": "Three bookings begin exactly when the room clears, so treating a shared endpoint as an overlap loses places.",
+  "algorithm": "interval-schedule",
+  "input": {
+    "intervals": [
+      [
+        0,
+        13
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        9,
+        10
+      ]
+    ]
+  },
+  "question": {
+    "kind": "selected",
+    "answers": [
+      7,
+      1,
+      4,
+      3
+    ],
+    "correct": 2
+  }
+}

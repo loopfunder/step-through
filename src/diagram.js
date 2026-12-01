@@ -1,15 +1,15 @@
 // Input illustrations. Each full-size plate includes a text equivalent in main.js.
 const ns = 'http://www.w3.org/2000/svg';
 function shape(parent, tag, attrs = {}, text) {
-  const el = document.createElementNS(ns, tag);
+  const el = parent.ownerDocument.createElementNS(ns, tag);
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
   if (text !== undefined) el.textContent = text;
   parent.append(el);
   return el;
 }
 let serial = 0;
-export function diagram({ input, algorithm }) {
-  const svg = document.createElementNS(ns, 'svg');
+export function diagram({ input, algorithm }, doc = document, markerId, compact = false) {
+  const svg = doc.createElementNS(ns, 'svg');
   svg.setAttribute('viewBox', '0 0 350 180');
   svg.setAttribute('aria-hidden', 'true');
   const ink = '#213d36', accent = '#bc4520', paper = '#fffdf5';
@@ -33,7 +33,7 @@ export function diagram({ input, algorithm }) {
         94 + (layer.indexOf(name) - (layer.length - 1) / 2) * Math.min(76, 116 / layer.length),
       ];
     }
-    const arrow = 'arrow-' + (++serial);
+    const arrow = markerId ?? 'arrow-' + (++serial);
     const marker = shape(shape(svg, 'defs'), 'marker', {
       id: arrow,
       viewBox: '0 0 8 8',
@@ -67,7 +67,7 @@ export function diagram({ input, algorithm }) {
         costs.push({ x, y, w });
       }
     }
-    const costWidth = 20, costHeight = 18;
+    const costWidth = compact ? 26 : 20, costHeight = compact ? 21 : 18;
     const costsOverlap = costs.some(({ x, y }, i) =>
       costs.slice(0, i).some((other) => Math.abs(x - other.x) < costWidth && Math.abs(y - other.y) < costHeight)
     );
@@ -79,7 +79,7 @@ export function diagram({ input, algorithm }) {
         shape(svg, 'rect', {
           x: x - costWidth / 2, y: y - costHeight / 2, width: costWidth, height: costHeight, rx: 4, fill: paper,
         });
-        type(x, y + 4, w, { 'font-size': 13, fill: accent });
+        type(x, y + 4, w, { 'font-size': compact ? 19 : 13, fill: accent });
       }
     }
     for (const name of nodes) {
@@ -92,9 +92,9 @@ export function diagram({ input, algorithm }) {
         stroke: ink,
         'stroke-width': 2,
       });
-      type(x, y + 5, name, { fill: endpoint ? paper : ink, 'font-weight': 700 });
+      type(x, y + 5, name, { fill: endpoint ? paper : ink, 'font-weight': 700, 'font-size': compact ? 22 : 16 });
       if (endpoint) {
-        type(x, y + 32, name === start ? 'START' : 'GOAL', { 'font-size': 9, 'letter-spacing': 1 });
+        type(x, y + 32, name === start ? 'START' : 'GOAL', { 'font-size': compact ? 14 : 9, 'letter-spacing': 1 });
       }
     }
   } else if (input.values) {
@@ -109,10 +109,10 @@ export function diagram({ input, algorithm }) {
         rx: 2,
         fill: i === vals.length - 1 ? accent : '#648779',
       });
-      type(x + w / 2, 146, v, { 'font-size': 13 });
+      type(x + w / 2, 146, v, { 'font-size': compact ? Math.min(20, w * .65) : 13 });
     }
     shape(svg, 'line', { x1: 24, x2: 326, y1: 127, y2: 127, stroke: ink });
-    if (algorithm === 'binary-search') type(175, 165, 'target ' + input.target, { 'font-size': 12 });
+    if (algorithm === 'binary-search') type(175, 165, 'target ' + input.target, { 'font-size': compact ? 18 : 12 });
   } else if (input.intervals) {
     const max = Math.max(...input.intervals.flat()), dy = 145 / input.intervals.length;
     input.intervals.forEach(([a, b], i) => {
@@ -130,7 +130,7 @@ export function diagram({ input, algorithm }) {
     input.pairs.forEach(([a, b], i) => {
       const x = 44 + i % 4 * 85, y = 44 + Math.floor(i / 4) * 43;
       shape(svg, 'rect', { x: x - 30, y: y - 17, width: 60, height: 30, rx: 4, fill: paper, stroke: ink });
-      type(x, y + 3, a + ' + ' + b, { 'font-size': 13 });
+      type(x, y + 3, a + ' + ' + b, { 'font-size': compact ? 19 : 13 });
     });
   }
   return svg;

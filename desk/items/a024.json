@@ -1,16 +1,39 @@
 {
   "item_id": "a024",
-  "title": "A challenge",
-  "brief": "Breadth-first search. Give the start and goal exactly 5 different shortest routes. Use exactly 7 vertices. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a024.json. Use a024 as the pull request title.",
-  "acceptance": "Add only lessons/a024.json. Give the start and goal exactly 5 different shortest routes. Use exactly 7 vertices. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "title": "Five shortest paths",
+  "brief": "Use seven vertices to give the goal five shortest approaches. Make the accumulated path counts legible as several arrivals compete for queue space. Showcase requirements. Use exactly 7 vertices. Give the start and goal exactly 5 different shortest routes. Build a trace of at least 15 moves. Show at least 4 different vertex roles, counted by incoming and outgoing edge counts. Mark the correct answer. Ground all three wrong choices in this input. Reach 20% decision distance from family neighbours, or their minimum if higher. Read docs/FORMAT.md and docs/QUALITY.md. Check with node tools/desk-check/local.mjs lessons/a024.json. Use a024 as the pull request title.",
+  "acceptance": "Add only lessons/a024.json. Showcase requirements. Use exactly 7 vertices. Give the start and goal exactly 5 different shortest routes. Build a trace of at least 15 moves. Show at least 4 different vertex roles, counted by incoming and outgoing edge counts. Mark the correct answer. Ground all three wrong choices in this input. Reach 20% decision distance from family neighbours, or their minimum if higher. Supply four distinct answers. The local check must print ACCEPTED.",
   "slot_path": "lessons/a024.json",
   "check_kind": "auto",
-  "points": 30,
+  "points": 6,
   "depends_on": [],
   "spec": {
     "algorithm": "bfs",
     "property": "routes",
     "target": 5,
-    "size": 7
+    "size": 7,
+    "quality": {
+      "moves": 15,
+      "grounded": 3,
+      "variety": 4,
+      "distance": 20
+    }
+  },
+  "detail": {
+    "summary": "Use seven vertices to give the goal five shortest approaches. Make the accumulated path counts legible as several arrivals compete for queue space.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 32,
+      "model": "heavy",
+      "why": "Draw a directed map, count shortest approaches at each merge and check the queue order."
+    },
+    "preview": "thumbs/slot-a024.svg",
+    "needs": [
+      "Use exactly 7 vertices. Give the start and goal exactly 5 different shortest routes.",
+      "Build a trace of at least 15 moves.",
+      "Show at least 4 different vertex roles, counted by incoming and outgoing edge counts.",
+      "Mark the correct answer. Ground all three wrong choices in this input.",
+      "Reach 20% decision distance from family neighbours, or their minimum if higher."
+    ]
   }
 }

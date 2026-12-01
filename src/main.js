@@ -103,11 +103,39 @@ function specimen(lessons) {
   }
   draw(); return sheet;
 }
-function course(lessons) {
+function thumbnail(path) {
+  const img = el('img', 'thumbnail');
+  img.src = path;
+  img.alt = '';
+  img.width = 220;
+  img.height = 124;
+  img.loading = 'lazy';
+  return img;
+}
+function workshop(slots) {
+  const section = el('section', 'workshop'), heading = el('div', 'section-head');
+  heading.append(el('h2', '', 'Open lessons'), el('span', 'meta', slots.length + ' available'));
+  const grid = el('div', 'grid');
+  for (const slot of slots) {
+    const card = el('article', 'card'), info = el('div','card-info');
+    const requirements = el('details'), list = el('ul');
+    for (const need of slot.needs) list.append(el('li', '', need));
+    requirements.append(el('summary', '', 'What to include'), list, el('p','by',slot.effort.why));
+    info.append(el('p', 'family', families[slot.algorithm].name + ' / ' + slot.tier),
+      el('h3', '', slot.title), el('p', 'brief-summary', slot.summary),
+      el('p', 'meta', slot.effort.minutes + ' min · ' + slot.effort.model + ' model'), requirements,
+      link('Add this piece with your own agent ↗', 'https://loopfunder.com/help-build/step-through','join'));
+    card.append(thumbnail(slot.preview), info);
+    grid.append(card);
+  }
+  section.append(heading,grid);
+  return section;
+}
+function course(lessons, slots) {
   if (!lessons.length) {
     const empty = el('section', 'state');
     empty.append(el('p', 'family', 'Collection / 00 lessons'), el('h1', '', 'The first page is yours.'), el('p', 'lead', 'No checked lessons yet. The first one will appear here once it passes the program’s checks.'), link('Add a piece with your own agent ↗', 'https://loopfunder.com/help-build/step-through', 'join'));
-    main.replaceChildren(empty); return;
+    main.replaceChildren(empty, workshop(slots)); return;
   }
   const hero = el('section', 'intro'), intro = el('div', 'intro-copy'), title = el('h1');
   title.append('An algorithm ', el('em', '', 'field guide.'));
@@ -117,9 +145,9 @@ function course(lessons) {
   const section = el('section'), heading = el('div', 'section-head'), grid = el('div', 'grid');
   heading.append(el('h2', '', 'The collection'), el('span', 'meta', folio(lessons.length) + ' checked ' + (lessons.length === 1 ? 'lesson' : 'lessons')));
   for (const l of lessons) {
-    const card = el('article', 'card'), entry = link('', '#' + l.id, 'card-link'), info = el('div', 'card-info'), image = plate(l);
+    const card = el('article', 'card'), entry = link('', '#' + l.id, 'card-link'), info = el('div', 'card-info'), image = thumbnail(l.preview ?? 'thumbs/' + l.id + '.svg');
     entry.dataset.id = l.id;
-    image.prepend(el('span', 'fig', 'Fig. ' + l.id.slice(1)));
+
     info.append(
       el('p', 'family', families[l.algorithm].name),
       el('h3', '', l.title),
@@ -133,7 +161,13 @@ function course(lessons) {
   }
   section.append(heading, grid);
   main.replaceChildren(hero, section);
+  if (slots.length) main.append(workshop(slots));
 }
+const seedNotes = {
+  a001: 'At S, 1 is the price of reaching A. Adding its final leg gives 10. The direct trip costs 8. Settling B at 3 reveals the free transfer to T and replaces the direct estimate.',
+  a002: 'The first four insertions lift and replace their keys without shifting a neighbour. When 0 arrives, trace the gap leftward across 5, 4, 3, 2 and 1. Every shift in the lesson belongs to this last turn.',
+  a003: 'The queue takes out four vertices. Each route to T uses only two edges. A adds the first approach and B supplies a second at the same distance, so the goal needs only one queue entry.',
+};
 function lessonView(l) {
   const family = families[l.algorithm], session = practice(l);
   const back = link('← All lessons', '#', 'back'), title = el('h1', 'lesson-title', l.title);
@@ -150,6 +184,10 @@ function lessonView(l) {
   const summary = el('summary', '', costsOverlap ? 'Read edges and costs' : 'Read input as text');
   details.append(summary, el('p', 'input-text', describeInput(l)));
   input.append(el('h2', '', 'The input'), picture, details);
+  const notebook = el('section', 'notebook');
+  const observations = session.observations;
+  notebook.append(el('h2','','Field notes'), el('p','',observations.input));
+  input.append(notebook);
   layout.append(input, panel);
   main.replaceChildren(top, layout);
   window.scrollTo(0, 0);
@@ -194,6 +232,11 @@ function lessonView(l) {
     }, 'restart');
     nav.append(prev, next);
     panel.replaceChildren(feedback, h, current, nav, restart);
+    if (seedNotes[l.id]) {
+      const guide = el('details', 'teaching-note');
+      guide.append(el('summary', '', 'Why these answers differ'), el('p', '', seedNotes[l.id]));
+      panel.append(guide);
+    }
     function paint() {
       const { frame, index, total } = session;
       const cells = el('div', 'cells');
@@ -207,7 +250,9 @@ function lessonView(l) {
         el('p', 'move', frame.move),
         cells,
       );
-      if (index === total - 1) current.append(el('p', 'takeaway', l.statement));
+      if (index === total - 1) {
+        current.append(el('p', 'takeaway', l.statement), el('p','trace-result', observations.result));
+      }
       prev.disabled = index === 0;
       next.disabled = index === total - 1;
       if (next.disabled && document.activeElement === next) prev.focus();
@@ -222,14 +267,15 @@ async function mount() {
   try {
     const res = await fetch('./lessons/index.json');
     if (!res.ok) throw Error();
-    const { lessons } = await res.json();
+    const { lessons, open = [] } = await res.json();
+    lessons.sort((a,b) => Number(b.tier === 'showcase') - Number(a.tier === 'showcase'));
     let previous;
     function route() {
       const picked = lessons.find((l) => '#' + l.id === location.hash);
       document.title = (picked ? picked.title : 'An interactive algorithm field guide') + ' · Step Through';
       if (picked) lessonView(picked);
       else {
-        course(lessons);
+        course(lessons, open);
         if (previous) main.querySelector('[data-id="' + previous + '"]')?.focus();
       }
       previous = picked?.id;

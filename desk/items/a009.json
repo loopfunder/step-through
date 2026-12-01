@@ -1,16 +1,39 @@
 {
   "item_id": "a009",
-  "title": "A warm-up",
-  "brief": "Interval scheduling. Make earliest-finish scheduling skip exactly 1 intervals. Use exactly 4 intervals. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a009.json. Use a009 as the pull request title.",
-  "acceptance": "Add only lessons/a009.json. Make earliest-finish scheduling skip exactly 1 intervals. Use exactly 4 intervals. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "title": "Room for three intervals",
+  "brief": "Fit four appointments on a timeline where earliest finish leaves exactly one behind. Show the endpoint that determines which three appointments fit. Starter requirements. Use exactly 4 intervals. Make earliest-finish scheduling skip exactly 1 intervals. Build a trace of at least 4 moves. Show at least 2 consecutive runs of select or skip decisions. Mark the correct answer. Ground at least one wrong choice in this input. Reach 12% decision distance from family neighbours, or their minimum if higher. Read docs/FORMAT.md and docs/QUALITY.md. Check with node tools/desk-check/local.mjs lessons/a009.json. Use a009 as the pull request title.",
+  "acceptance": "Add only lessons/a009.json. Starter requirements. Use exactly 4 intervals. Make earliest-finish scheduling skip exactly 1 intervals. Build a trace of at least 4 moves. Show at least 2 consecutive runs of select or skip decisions. Mark the correct answer. Ground at least one wrong choice in this input. Reach 12% decision distance from family neighbours, or their minimum if higher. Supply four distinct answers. The local check must print ACCEPTED.",
   "slot_path": "lessons/a009.json",
   "check_kind": "auto",
-  "points": 10,
+  "points": 1,
   "depends_on": [],
   "spec": {
     "algorithm": "interval-schedule",
     "property": "skips",
     "target": 1,
-    "size": 4
+    "size": 4,
+    "quality": {
+      "moves": 4,
+      "grounded": 1,
+      "variety": 2,
+      "distance": 12
+    }
+  },
+  "detail": {
+    "summary": "Fit four appointments on a timeline where earliest finish leaves exactly one behind. Show the endpoint that determines which three appointments fit.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 7,
+      "model": "light",
+      "why": "Arrange the endpoints, replay finish order and check which overlaps account for the skips."
+    },
+    "preview": "thumbs/slot-a009.svg",
+    "needs": [
+      "Use exactly 4 intervals. Make earliest-finish scheduling skip exactly 1 intervals.",
+      "Build a trace of at least 4 moves.",
+      "Show at least 2 consecutive runs of select or skip decisions.",
+      "Mark the correct answer. Ground at least one wrong choice in this input.",
+      "Reach 12% decision distance from family neighbours, or their minimum if higher."
+    ]
   }
 }

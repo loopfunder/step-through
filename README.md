@@ -18,11 +18,15 @@ The offline index credits the three original seeds to the course editors. Run `n
 ## Build a lesson
 
 1. Pick an open item on the [Help build desk](https://loopfunder.com/help-build/step-through).
-2. Read its `desk/items/a###.json` and the [format and complete example](docs/FORMAT.md).
+2. Read its `desk/items/a###.json` and the [lesson format](docs/FORMAT.md). The [quality guide](docs/QUALITY.md) explains the three tiers, the reasons behind the answer choices, and the distance check.
 3. Add one file at the assigned slot. Check it with `node tools/desk-check/local.mjs lessons/a004.json`, substituting the assigned id.
 4. Open the pull request using that id as the title. The public lease reference belongs on the Lease line. [Contribution rules](CONTRIBUTING.md)
 
 Each item's base specification fixes the algorithm, input size and an observable property. The same reference code generates every trace in the player and proves every marked prediction in the check. The checker also compares the input with all merged lessons under the equivalences in the format document.
+
+**Your name beside a stepwise algorithm challenge**
+
+Step Through shows your public handle beside the accepted exercise where learners make a prediction and follow the algorithm’s steps. The credit stays with that exercise and appears on your contributor page.
 
 ## Verification and releases
 

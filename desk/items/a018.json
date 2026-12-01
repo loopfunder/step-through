@@ -1,16 +1,39 @@
 {
   "item_id": "a018",
-  "title": "A closer look",
-  "brief": "Binary search. Search for an absent target using the maximum possible number of probes. Use exactly 8 array entries. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a018.json. Use a018 as the pull request title.",
-  "acceptance": "Add only lessons/a018.json. Search for an absent target using the maximum possible number of probes. Use exactly 8 array entries. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "title": "Eight places for an absent key",
+  "brief": "Search eight ordered values for a missing target at maximum depth. Let the changing window widths explain why the fourth probe is necessary. Standard requirements. Use exactly 8 array entries. Search for an absent target using the maximum possible number of probes. Build a trace of at least 4 moves. Show at least 3 distinct gaps between adjacent values. Mark the correct answer. Ground at least two wrong choices in this input. Reach 16% decision distance from family neighbours, or their minimum if higher. Read docs/FORMAT.md and docs/QUALITY.md. Check with node tools/desk-check/local.mjs lessons/a018.json. Use a018 as the pull request title.",
+  "acceptance": "Add only lessons/a018.json. Standard requirements. Use exactly 8 array entries. Search for an absent target using the maximum possible number of probes. Build a trace of at least 4 moves. Show at least 3 distinct gaps between adjacent values. Mark the correct answer. Ground at least two wrong choices in this input. Reach 16% decision distance from family neighbours, or their minimum if higher. Supply four distinct answers. The local check must print ACCEPTED.",
   "slot_path": "lessons/a018.json",
   "check_kind": "auto",
-  "points": 20,
+  "points": 3,
   "depends_on": [],
   "spec": {
     "algorithm": "binary-search",
     "property": "deep-miss",
     "target": 1,
-    "size": 8
+    "size": 8,
+    "quality": {
+      "moves": 4,
+      "grounded": 2,
+      "variety": 3,
+      "distance": 16
+    }
+  },
+  "detail": {
+    "summary": "Search eight ordered values for a missing target at maximum depth. Let the changing window widths explain why the fourth probe is necessary.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 16,
+      "model": "standard",
+      "why": "Trace the inclusive bounds and check which probe indices make believable alternate answers."
+    },
+    "preview": "thumbs/slot-a018.svg",
+    "needs": [
+      "Use exactly 8 array entries. Search for an absent target using the maximum possible number of probes.",
+      "Build a trace of at least 4 moves.",
+      "Show at least 3 distinct gaps between adjacent values.",
+      "Mark the correct answer. Ground at least two wrong choices in this input.",
+      "Reach 16% decision distance from family neighbours, or their minimum if higher."
+    ]
   }
 }

@@ -1,16 +1,39 @@
 {
   "item_id": "a028",
-  "title": "A challenge",
-  "brief": "Binary search. Search for an absent target using the maximum possible number of probes. Use exactly 12 array entries. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a028.json. Use a028 as the pull request title.",
-  "acceptance": "Add only lessons/a028.json. Search for an absent target using the maximum possible number of probes. Use exactly 12 array entries. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "title": "A miss in twelve cells",
+  "brief": "Choose a missing key that takes the full four probes in a twelve-cell array. Use the last narrow window to explain which comparison establishes the miss. Showcase requirements. Use exactly 12 array entries. Search for an absent target using the maximum possible number of probes. Build a trace of at least 4 moves. Show at least 4 distinct gaps between adjacent values. Mark the correct answer. Ground all three wrong choices in this input. Reach 20% decision distance from family neighbours, or their minimum if higher. Read docs/FORMAT.md and docs/QUALITY.md. Check with node tools/desk-check/local.mjs lessons/a028.json. Use a028 as the pull request title.",
+  "acceptance": "Add only lessons/a028.json. Showcase requirements. Use exactly 12 array entries. Search for an absent target using the maximum possible number of probes. Build a trace of at least 4 moves. Show at least 4 distinct gaps between adjacent values. Mark the correct answer. Ground all three wrong choices in this input. Reach 20% decision distance from family neighbours, or their minimum if higher. Supply four distinct answers. The local check must print ACCEPTED.",
   "slot_path": "lessons/a028.json",
   "check_kind": "auto",
-  "points": 30,
+  "points": 6,
   "depends_on": [],
   "spec": {
     "algorithm": "binary-search",
     "property": "deep-miss",
     "target": 1,
-    "size": 12
+    "size": 12,
+    "quality": {
+      "moves": 4,
+      "grounded": 3,
+      "variety": 4,
+      "distance": 20
+    }
+  },
+  "detail": {
+    "summary": "Choose a missing key that takes the full four probes in a twelve-cell array. Use the last narrow window to explain which comparison establishes the miss.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 32,
+      "model": "heavy",
+      "why": "Trace the inclusive bounds and check which probe indices make believable alternate answers."
+    },
+    "preview": "thumbs/slot-a028.svg",
+    "needs": [
+      "Use exactly 12 array entries. Search for an absent target using the maximum possible number of probes.",
+      "Build a trace of at least 4 moves.",
+      "Show at least 4 distinct gaps between adjacent values.",
+      "Mark the correct answer. Ground all three wrong choices in this input.",
+      "Reach 20% decision distance from family neighbours, or their minimum if higher."
+    ]
   }
 }

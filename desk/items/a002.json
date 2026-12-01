@@ -1,16 +1,39 @@
 {
   "item_id": "a002",
-  "title": "Course seed",
-  "brief": "Insertion sort. Make insertion sort shift a value right exactly 5 times in total. Use exactly 6 array entries. Read docs/FORMAT.md for the input and question. Check with node tools/desk-check/local.mjs lessons/a002.json. Use a002 as the pull request title.",
-  "acceptance": "Add only lessons/a002.json. Make insertion sort shift a value right exactly 5 times in total. Use exactly 6 array entries. Supply four distinct answers with the computed answer marked, and an original input. The local check must print ACCEPTED.",
+  "title": "Last through the door",
+  "brief": "Let a late key cross a prefix that was already in order. The long final insertion gives readers a way to count moves without losing track of the held value. Starter requirements. Use exactly 6 array entries. Make insertion sort shift a value right exactly 5 times in total. Build a trace of at least 8 moves. Show at least 4 distinct key values. Mark the correct answer. Ground at least one wrong choice in this input. Reach 12% decision distance from family neighbours, or their minimum if higher. Read docs/FORMAT.md and docs/QUALITY.md. Check with node tools/desk-check/local.mjs lessons/a002.json. Use a002 as the pull request title.",
+  "acceptance": "Add only lessons/a002.json. Starter requirements. Use exactly 6 array entries. Make insertion sort shift a value right exactly 5 times in total. Build a trace of at least 8 moves. Show at least 4 distinct key values. Mark the correct answer. Ground at least one wrong choice in this input. Reach 12% decision distance from family neighbours, or their minimum if higher. Supply four distinct answers. The local check must print ACCEPTED.",
   "slot_path": "lessons/a002.json",
   "check_kind": "auto",
-  "points": 10,
+  "points": 1,
   "depends_on": [],
   "spec": {
     "algorithm": "insertion-sort",
     "property": "shifts",
     "target": 5,
-    "size": 6
+    "size": 6,
+    "quality": {
+      "moves": 8,
+      "grounded": 1,
+      "variety": 4,
+      "distance": 12
+    }
+  },
+  "detail": {
+    "summary": "Let a late key cross a prefix that was already in order. The long final insertion gives readers a way to count moves without losing track of the held value.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 7,
+      "model": "light",
+      "why": "Balance the shift total across individual keys and reconstruct the final insertion."
+    },
+    "preview": "thumbs/a002.svg",
+    "needs": [
+      "Use exactly 6 array entries. Make insertion sort shift a value right exactly 5 times in total.",
+      "Build a trace of at least 8 moves.",
+      "Show at least 4 distinct key values.",
+      "Mark the correct answer. Ground at least one wrong choice in this input.",
+      "Reach 12% decision distance from family neighbours, or their minimum if higher."
+    ]
   }
 }

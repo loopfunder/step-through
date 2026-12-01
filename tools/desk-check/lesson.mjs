@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { createHash } from 'node:crypto';
+import { enforceQuality, qualityProfile } from './lib/quality.mjs';
 import { readdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -50,29 +52,64 @@ export function parseLesson(text, id) {
   return { doc, result };
 }
 export function validateSpec(spec) {
-  fields(spec, ['algorithm', 'property', 'target', 'size'], 'base item spec');
+  fields(spec, ['algorithm', 'property', 'target', 'size', 'quality'], 'base item spec');
+  fields(spec.quality, ['moves', 'variety', 'grounded', 'distance'], 'base quality limits');
+  for (const [key, limit] of Object.entries({ moves: 100, variety: 100, grounded: 3, distance: 100 })) {
+    need(integer(spec.quality[key], 1, limit), 'invalid base quality limit for ' + key);
+  }
+  const { quality, ...original } = spec;
+  validateOriginalSpec(original);
+  return spec;
+}
+function validateOriginalSpec(spec) {
+  fields(spec, ['algorithm', 'property', 'target', 'size'], 'original item spec');
   need(
     typeof spec.algorithm === 'string' && Object.hasOwn(families, spec.algorithm) &&
       families[spec.algorithm].properties.includes(spec.property),
     'invalid algorithm or property in base item spec',
   );
-  need(integer(spec.target, 1, 100) && integer(spec.size, 3, 12), 'invalid target or size in base item spec');
+  need(
+    integer(spec.target, 1, 100) && integer(spec.size, 3, 12),
+    'invalid target or size in base item spec',
+  );
   return spec;
 }
-export function checkLesson(text, id, spec, existing = []) {
-  validateSpec(spec);
+const formatKey = fingerprint('binary-search', { values: [2, 5, 8, 11, 14], target: 14 });
+
+export function checkOriginalLesson(text, id, spec, existing = []) {
+  validateOriginalSpec(spec);
   const { doc, result } = parseLesson(text, id);
   need(doc.algorithm === spec.algorithm, 'this slot requires ' + spec.algorithm);
   need(result.size === spec.size, 'this slot requires size ' + spec.size + ' (found ' + result.size + ')');
   need(
     result.metrics[spec.property] === spec.target,
-    'this slot requires ' + spec.property + ' = ' + spec.target + ' (found ' + result.metrics[spec.property] +
+    'this slot requires ' + spec.property + ' = ' + spec.target + ' (found ' +
+      result.metrics[spec.property] +
       ')',
   );
   const key = fingerprint(doc.algorithm, doc.input);
   const same = existing.find((e) => e.key === key);
   if (same) throw new Error('input is a relabelled copy of lessons/' + same.name);
   return { doc, result, key };
+}
+function evaluate(text, id, spec, existing, historical = false) {
+  validateSpec(spec);
+  const { quality, ...original } = spec;
+  const { doc, result, key } = checkOriginalLesson(text, id, original, existing);
+  const profile = qualityProfile(doc, result, quality.distance);
+  if (!historical) {
+    need(key !== formatKey, 'input is a relabelled copy of the reserved format illustration');
+    enforceQuality(doc, result, profile, spec.quality, existing);
+  }
+  return { doc, result, key, profile };
+}
+export function checkLesson(text, id, spec, existing = []) {
+  return evaluate(text, id, spec, existing);
+}
+export function checkPublishedLesson(text, id, spec, existing, root) {
+  const legacy = JSON.parse(readFileSync(join(root, 'desk/legacy.json'), 'utf8'));
+  const digest = createHash('sha256').update(text).digest('hex');
+  return evaluate(text, id, spec, existing, legacy[id] === digest);
 }
 export function loadSpec(dir, id) {
   need(typeof id === 'string' && idPattern.test(id), 'invalid item id');
@@ -87,25 +124,34 @@ function readText(path) {
   need(!decoded.reason, decoded.reason);
   return decoded.text;
 }
-export function loadExisting(dir, skipName) {
+export function loadExisting(dir, skipName, specs = join(ROOT, 'desk/items')) {
   const entries = [];
   for (const name of readdirSync(dir).sort()) {
     if (name === skipName || !/^a\d{3}\.json$/.test(name)) continue;
     const id = name.slice(0, -5);
     need(idPattern.test(id), 'unexpected lesson in the base collection');
-    const { doc } = parseLesson(readText(join(dir, name)), id);
-    entries.push({ name, key: fingerprint(doc.algorithm, doc.input) });
+    const { doc, result } = parseLesson(readText(join(dir, name)), id);
+    const { distance } = loadSpec(specs, id).quality;
+    entries.push({
+      name,
+      key: fingerprint(doc.algorithm, doc.input),
+      profile: qualityProfile(doc, result, distance),
+    });
   }
   return entries;
 }
-export function verdict(text, id, specs, existing, skip) {
+export function verdict(text, id, specs, existing, skip, publishingRoot) {
   const spec = loadSpec(specs, id);
-  const { result } = checkLesson(text, id, spec, loadExisting(existing, skip));
+  const peers = loadExisting(existing, skip, specs);
+  const { result } = publishingRoot
+    ? checkPublishedLesson(text, id, spec, peers, publishingRoot)
+    : checkLesson(text, id, spec, peers);
   return {
     stage: 'lesson',
     accepted: true,
     item_id: id,
-    summary: id + ' (' + spec.algorithm + ', size ' + result.size + ', ' + spec.property + ' ' + spec.target +
+    summary: id + ' (' + spec.algorithm + ', size ' + result.size + ', ' + spec.property + ' ' +
+      spec.target +
       ', ' + result.trace.length + ' moves)',
   };
 }
@@ -148,4 +194,6 @@ function main() {
     return finish(out, { stage: 'lesson', accepted: false, reason: e.message });
   }
 }
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = main();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exitCode = main();
+}
