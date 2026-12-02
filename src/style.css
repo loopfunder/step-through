@@ -644,3 +644,29 @@ summary {
 .trace-result { margin-top: 10px; color: var(--muted); }
 .teaching-note { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
 .teaching-note p { margin: 10px 0; line-height: 1.5; }
+
+.guide-activity { margin: 30px 0; padding: 18px; border-block: 1px solid var(--line); }
+.guide-activity h2 { font-size: 24px; }
+.guide-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0; }
+.guide-controls button, .guide-controls select { padding: 5px 10px; border-radius: 4px; }
+.guide-controls input { max-width: 100%; min-width: 0; }
+.guide-activity ul { padding-left: 20px; margin: 0; }
+.guide-activity video { display: block; max-width: 100%; max-height: 60vh; margin-top: 8px; }
+.guide-activity details { margin-top: 10px; }
+[data-slot] { position: relative; }
+.slot-help { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+.workshop .join::after { content: ''; position: absolute; inset: 0; border-radius: 8px; }
+.workshop .join[hidden] { display: none; }
+.workshop details { position: relative; z-index: 1; }
+.slot-mark, .arrival, .historical { color: var(--rust); font-size: 14px; }
+.slot-mark { border-inline-start: 4px solid var(--gold); padding-inline-start: 7px; font-weight: 600; }
+.visitor-marker { position: absolute; z-index: 2; pointer-events: none; width: 10px; height: 10px; background: var(--rust); border: 2px solid var(--paper); border-radius: 50%; transform: translate(-50%, -50%); }
+@media (prefers-reduced-motion: no-preference) {
+  .card:is([data-state="submitted"], [data-state="checked"], [data-state="agreeing"]) { animation: checking 1.4s ease-in-out infinite alternate; }
+  .card.arrived { animation: checking 1.2s ease-out reverse; }
+  @keyframes checking { from { box-shadow: 0 0 0 1px var(--line); } to { box-shadow: 0 0 0 3px var(--rust); } }
+}
+
+.guide-shortcut { font-size: 13px; color: var(--muted); }
+@media (max-width: 720px) { .guide-shortcut { margin-inline: -12px; } }
+@media (max-width: 359px) { .guide-shortcut { display: none; } }

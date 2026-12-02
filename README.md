@@ -37,3 +37,17 @@ The contribution workflow checks out the base, reads the proposed file as data, 
 For a public release, configure Pages to deploy from Actions. Keep repository contents read-only for workflows, require `desk-check` on the default branch, block force pushes and deletion, and give the desk app the branch-rule access needed for desk branches. The deployment includes the player, generated lesson index, content and licences. Site assets work under a repository subpath.
 
 Code and documentation carry the Apache 2.0 licence. Each lesson carries CC BY 4.0 and its registry attribution. [Code licence](LICENSE) · [Lesson licence](LICENSE-LESSONS) · [Attribution notice](NOTICE)
+
+## Watch the guide grow
+
+On the collection page, **Happening now** shows lessons people are building or checking. **Claim this spot** opens the reservation page for that exact open lesson. The existing prediction and trace controls work on each published lesson.
+
+Open [the collection replay](./?replay=1) to follow the arrivals. Use the arrow keys on the scrubber, change the speed, or return to live. Lessons missing a recorded publication date appear at the end, in lesson-number order. A removed lesson has a historical entry. The original recap and poster are available inside the replay.
+
+To export a new poster and video from a served guide, use an existing Playwright Chromium installation and FFmpeg. The optional second argument selects an output directory. The default is `shots`. Use a separate directory to keep the original recap.
+
+```sh
+node tools/make-replay.mjs http://127.0.0.1:8080/ ./preview-shots
+```
+
+`REPLAY_PLAYWRIGHT` may point to an existing Playwright or playwright-core package. With the same package, run `node tools/verify-guide.mjs` for the 375 px and 1440 px browser checks. Those checks serve the guide and desk fixtures entirely inside headless Chromium.

@@ -1,6 +1,8 @@
 import { families } from './algorithms.js';
 import { describeInput, diagram } from './diagram.js';
 import { practice } from './player.js';
+import { readIndex, readActivity, watchGuide, relativeTime, replaySteps, readTimeline } from './world.js';
+import { guideVisitors } from './visitors.js';
 
 const main = document.getElementById('main');
 const announce = document.getElementById('announcement');
@@ -118,24 +120,32 @@ function workshop(slots) {
   const grid = el('div', 'grid');
   for (const slot of slots) {
     const card = el('article', 'card'), info = el('div','card-info');
+    card.dataset.slot = slot.id;
     const requirements = el('details'), list = el('ul');
     for (const need of slot.needs) list.append(el('li', '', need));
     requirements.append(el('summary', '', 'What to include'), list, el('p','by',slot.effort.why));
+    const title = el('h3','',slot.title);
+    title.id = 'lesson-slot-' + slot.id;
+    const claim = link('Claim this spot', 'https://loopfunder.com/help-build/step-through?claim=' + encodeURIComponent(slot.id),'join');
+    claim.setAttribute('aria-describedby', title.id);
     info.append(el('p', 'family', families[slot.algorithm].name + ' / ' + slot.tier),
-      el('h3', '', slot.title), el('p', 'brief-summary', slot.summary),
-      el('p', 'meta', slot.effort.minutes + ' min · ' + slot.effort.model + ' model'), requirements,
-      link('Add this piece with your own agent ↗', 'https://loopfunder.com/help-build/step-through','join'));
+      title, el('p', 'brief-summary', slot.summary),
+      el('p', 'meta', slot.effort.minutes + ' min · ' + slot.effort.model + ' effort'), requirements,
+      el('p', 'slot-help', 'Reserve this lesson and give the instructions to your agent.'),
+      claim);
     card.append(thumbnail(slot.preview), info);
     grid.append(card);
   }
   section.append(heading,grid);
   return section;
 }
-function course(lessons, slots) {
+function course(lessons, slots, target = main, replaying = false) {
   if (!lessons.length) {
     const empty = el('section', 'state');
     empty.append(el('p', 'family', 'Collection / 00 lessons'), el('h1', '', 'The first page is yours.'), el('p', 'lead', 'No checked lessons yet. The first one will appear here once it passes the program’s checks.'), link('Add a piece with your own agent ↗', 'https://loopfunder.com/help-build/step-through', 'join'));
-    main.replaceChildren(empty, workshop(slots)); return;
+    if (replaying) target.replaceChildren();
+    else target.replaceChildren(empty, workshop(slots));
+    return;
   }
   const hero = el('section', 'intro'), intro = el('div', 'intro-copy'), title = el('h1');
   title.append('An algorithm ', el('em', '', 'field guide.'));
@@ -146,6 +156,7 @@ function course(lessons, slots) {
   heading.append(el('h2', '', 'The collection'), el('span', 'meta', folio(lessons.length) + ' checked ' + (lessons.length === 1 ? 'lesson' : 'lessons')));
   for (const l of lessons) {
     const card = el('article', 'card'), entry = link('', '#' + l.id, 'card-link'), info = el('div', 'card-info'), image = thumbnail(l.preview ?? 'thumbs/' + l.id + '.svg');
+    card.dataset.slot = l.id;
     entry.dataset.id = l.id;
 
     info.append(
@@ -160,8 +171,8 @@ function course(lessons, slots) {
     grid.append(card);
   }
   section.append(heading, grid);
-  main.replaceChildren(hero, section);
-  if (slots.length) main.append(workshop(slots));
+  target.replaceChildren(hero, section);
+  if (slots.length) target.append(workshop(slots));
 }
 const seedNotes = {
   a001: 'At S, 1 is the price of reaching A. Adding its final leg gives 10. The direct trip costs 8. Settling B at 3 reveals the free transfer to T and replaces the direct estimate.',
@@ -176,6 +187,7 @@ function lessonView(l) {
   const credits = el('div', 'credits');
   credits.append(el('p', 'by', byline(l) + ' · ' + stats(l)), copyLink(l));
   top.append(back, el('p', 'family', 'Fig. ' + l.id.slice(1) + ' / ' + family.name), title, credits);
+  top.dataset.slot = l.id;
   const layout = el('div', 'workspace'), input = el('section', 'input-panel'), panel = el('section', 'panel');
   const picture = plate(l);
   const costsOverlap = picture.firstElementChild.hasAttribute('data-costs-overlap');
@@ -263,33 +275,210 @@ function lessonView(l) {
   }
   predict();
 }
+function paintSlots(target, slots, activity, offline) {
+  const live = offline ? null : activity?.live;
+  let available = 0;
+  const lines = [];
+  for (const slot of slots) {
+    const row = live?.get(slot.id);
+    const pending = activity?.changes.get(slot.id)?.kind === 'accepted';
+    const label = row?.label || (pending ? 'Accepted · awaiting publication' : '');
+    const card = target.querySelector('.workshop [data-slot="' + slot.id + '"]');
+    if (label) lines.push([slot.title, label, relativeTime(row?.since ?? activity.changes.get(slot.id)?.at)].filter(Boolean).join(' · '));
+    else available++;
+    if (!card) continue;
+    const claim = card.querySelector('.join');
+    const wasFocused = document.activeElement === claim;
+    claim.hidden = Boolean(label);
+    card.querySelector('.slot-help').hidden = Boolean(label);
+    let mark = card.querySelector('.slot-mark');
+    if (!label) {
+      if (mark && document.activeElement === mark) claim.focus({preventScroll:true});
+      mark?.remove();
+      delete card.dataset.state;
+      continue;
+    }
+    card.dataset.state = row?.state ?? 'accepted';
+    if (!mark) { mark = el('span','slot-mark'); mark.tabIndex = 0; claim.before(mark); }
+    mark.textContent = label;
+    mark.title = label;
+    if (wasFocused) mark.focus({preventScroll:true});
+  }
+  const tally = target.querySelector('.workshop .section-head .meta');
+  if (tally) tally.textContent = available + ' available';
+  return lines;
+}
+
+async function showReplay(index) {
+  const panel = el('section','guide-activity'), heading = el('h1','','Collection replay');
+  const world = el('div'), position = el('input'), speed = el('select'), status = el('p','meta');
+  const controls = el('div','guide-controls'), play = button('Play', toggle);
+  const clip = el('details'), video = el('video');
+  video.controls = true;
+  video.preload = 'none';
+  video.poster = './shots/replay.jpg';
+  video.src = './shots/replay.webm';
+  clip.append(el('summary','','Watch the original field guide recap'), video);
+  position.type = 'range';
+  position.min = '0';
+  position.setAttribute('aria-label','Replay position');
+  speed.setAttribute('aria-label','Replay speed');
+  for (const value of [1,4,16]) {
+    const option = el('option','',value+'×'); option.value = value; speed.append(option);
+  }
+  controls.append(play, position, speed, link('Back to live', './'));
+  panel.append(heading, controls, status, clip);
+  main.replaceChildren(panel, world);
+  play.disabled = position.disabled = true;
+  status.textContent = 'Opening the collection history…';
+  const [history, activity] = await Promise.all([readTimeline(), readActivity().catch(() => null)]);
+  const steps = replaySteps(index.lessons, history);
+  let step = 0, timer, playing = false;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  position.max = steps.length;
+  position.disabled = play.disabled = !steps.length;
+  function draw() {
+    const active = new Map();
+    for (const e of steps.slice(0,step)) {
+      if (e.kind !== 'removed') active.set(e.id,e);
+      else if (active.get(e.id)?.installation === e.installation) active.delete(e.id);
+    }
+    const end = step === steps.length;
+    const lessons = end ? index.lessons : index.lessons.filter(l => active.has(l.id) && !active.get(l.id).historical);
+    course(lessons, end ? index.open : [], world, !end);
+    if (end) paintSlots(world, index.open, activity, !activity);
+    const historical = end ? [] : [...active.values()].filter(e => e.historical);
+    for (const e of historical) {
+      const name = index.open.find(s=>s.id===e.id)?.title ?? e.id.toUpperCase();
+      world.append(el('p','historical','Previously published lesson · '+name));
+    }
+    // Open the ordinary lesson player from any point in the history.
+    for (const a of world.querySelectorAll('a[href^="#"]')) a.href = './'+a.hash;
+    const last = steps[step-1], total = lessons.length + historical.length;
+    const date = last?.at ? new Date(last.at).toLocaleDateString(undefined,{year:'numeric', month:'short', day:'numeric'}) :
+      last ? 'Publication date unavailable' : 'Before the first lesson';
+    status.textContent = date+' · '+total+(total === 1 ? ' lesson' : ' lessons')+(end ? ' · Published collection' : '');
+    position.value = step;
+    position.setAttribute('aria-valuetext', status.textContent);
+  }
+  function pause() {
+    clearTimeout(timer);
+    playing = false;
+    play.textContent = 'Play';
+  }
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      step++;
+      draw();
+      if (step === steps.length) pause();
+      else schedule();
+    }, Math.min(250,40000/steps.length)/Number(speed.value));
+  }
+  function toggle() {
+    if (playing) { pause(); return; }
+    if (step === steps.length) { step = 0; draw(); }
+    playing = true;
+    play.textContent = 'Pause';
+    schedule();
+  }
+  position.oninput = () => { pause(); step = Number(position.value); draw(); };
+  speed.onchange = () => { if (playing) schedule(); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  motion.addEventListener('change', () => { if (motion.matches) pause(); });
+  window.addEventListener('pagehide', pause);
+  draw();
+  if (!motion.matches && !document.hidden && steps.length) toggle();
+}
+
 async function mount() {
   try {
-    const res = await fetch('./lessons/index.json');
-    if (!res.ok) throw Error();
-    const { lessons, open = [] } = await res.json();
-    lessons.sort((a,b) => Number(b.tier === 'showcase') - Number(a.tier === 'showcase'));
-    let previous;
-    function route() {
-      const picked = lessons.find((l) => '#' + l.id === location.hash);
-      document.title = (picked ? picked.title : 'An interactive algorithm field guide') + ' · Step Through';
-      if (picked) lessonView(picked);
-      else {
-        course(lessons, open);
-        if (previous) main.querySelector('[data-id="' + previous + '"]')?.focus();
+    let index = await readIndex();
+    const replaying = new URL(location.href).searchParams.get('replay') === '1';
+    if (replaying && !location.hash) {
+      await showReplay(index);
+      return;
+    }
+    let previous, activity, offline = false;
+    const strip = el('section', 'guide-activity'), summary = el('ul');
+    const visitors = button('Show visitors'), count = el('span', 'meta');
+    const controls = el('div', 'guide-controls');
+    controls.append(link('Replay', '?replay=1'), visitors, count);
+    summary.setAttribute('aria-live','polite');
+    strip.setAttribute('aria-label','Happening now');
+    strip.append(el('h2','','Happening now'), controls, summary);
+    strip.id = 'happening-now';
+    strip.tabIndex = -1;
+    const jump = link('Activity', '#happening-now', 'guide-shortcut');
+    jump.onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      strip.focus();
+    };
+    themeButton.before(jump);
+    const paintVisitors = guideVisitors(main, visitors, count);
+    const arrivals = new Map();
+    function paint() {
+      const lines = paintSlots(main, index.open, activity, offline);
+      const recent = [];
+      for (const lesson of index.lessons) {
+        const event = activity?.changes.get(lesson.id);
+        const observed = arrivals.get(lesson.id);
+        if (event?.kind !== 'accepted' && !observed) continue;
+        const credit = 'Placed by ' + lesson.author;
+        const at = event?.kind === 'accepted' ? event.at : observed;
+        const age = relativeTime(at);
+        recent.push({at, text:[lesson.title, credit, age].filter(Boolean).join(' · ')});
+        const card = main.querySelector('.card[data-slot="'+lesson.id+'"]');
+        if (card && !card.querySelector('.arrival')) {
+          card.querySelector('.card-info').append(el('p','arrival',credit));
+          if (observed) card.classList.add('arrived');
+        }
       }
+      recent.sort((a,b) => Date.parse(b.at) - Date.parse(a.at));
+      lines.push(...recent.slice(0,5).map(entry => entry.text));
+      if (!lines.length) lines.push(offline ? 'Showing the published collection.' : activity ? 'No lessons in progress.' : 'Checking for lesson activity…');
+      if (Array.from(summary.children).map(li=>li.textContent).join('\n') !== lines.join('\n')) summary.replaceChildren(...lines.map(line => el('li','',line)));
+    }
+    function route() {
+      const picked = index.lessons.find((l) => '#' + l.id === location.hash);
+      document.title = (picked ? picked.title : 'An interactive algorithm field guide') + ' · Step Through';
+      if (picked) { lessonView(picked); main.append(strip); paint(); }
+      else {
+        course(index.lessons, index.open);
+        main.insertBefore(strip, main.querySelector('.workshop'));
+        paint();
+        const named = index.open.find(slot => '#' + slot.id === location.hash);
+        if (named) main.querySelector('[data-slot="' + named.id + '"] :is(.join:not([hidden]), .slot-mark)')?.focus();
+        else if (location.hash === '#happening-now') strip.focus();
+        else if (previous) main.querySelector('[data-id="' + previous + '"]')?.focus();
+      }
+      paintVisitors();
       previous = picked?.id;
     }
     window.addEventListener('hashchange', route);
     route();
+    watchGuide(index, (next, state, isOffline) => {
+      activity = state;
+      offline = isOffline;
+      const changed = index !== next;
+      if (changed) {
+        for (const id of arrivals.keys()) if (!next.lessons.some(l => l.id === id)) arrivals.delete(id);
+        for (const l of next.lessons) if (!index.lessons.some(old => old.id === l.id)) arrivals.set(l.id, new Date().toISOString());
+      }
+      index = next;
+      if (changed && (!previous || !index.lessons.some(l=>l.id===previous))) {
+        const focused = document.activeElement;
+        const id = focused.closest('[data-slot]')?.dataset.slot;
+        const selector = focused.matches('summary') ? 'summary' : focused.matches('button') ? 'button' : 'a';
+        route();
+        if (id) main.querySelector('[data-slot="'+id+'"] '+selector)?.focus({preventScroll:true});
+      } else paint();
+    });
   } catch {
     const unavailable = el('section', 'state');
-    unavailable.append(
-      el('p', 'family', 'Step Through / Field guide'),
-      el('h1', '', 'Course unavailable'),
-      el('p', 'lead', 'The lesson index could not be loaded.'),
-      button('Try again', () => location.reload()),
-    );
+    unavailable.append(el('p', 'family', 'Step Through / Field guide'), el('h1', '', 'Course unavailable'), el('p', 'lead', 'The lesson index could not be loaded.'),
+      button('Try again', () => location.reload()));
     main.replaceChildren(unavailable);
   }
 }
