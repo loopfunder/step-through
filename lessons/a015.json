@@ -1,0 +1,8 @@
+{
+  "id": "a015",
+  "algorithm": "union-find",
+  "title": "Bridges in Two Wings",
+  "statement": "J and L are already linked through K, just as Q and R are linked through P, so neither request joins two groups.",
+  "input": {"pairs": [["J", "K"], ["L", "K"], ["J", "L"], ["P", "Q"], ["R", "P"], ["Q", "R"]]},
+  "question": {"kind": "merges", "answers": [6, 3, 4, 2], "correct": 2}
+}
