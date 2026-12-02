@@ -1,0 +1,8 @@
+{
+  "id": "a018",
+  "algorithm": "binary-search",
+  "title": "A Gap Still Worth Searching",
+  "statement": "After index six falls below the target, index seven is the only candidate left, and its larger value proves the target is absent.",
+  "input": {"values": [-45, -32, -7, 2, 14, 20, 47, 81], "target": 63},
+  "question": {"kind": "last-probe", "answers": [4, 6, 7, 5], "correct": 2}
+}
