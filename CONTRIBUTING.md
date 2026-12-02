@@ -3,6 +3,12 @@
 This repository is built one file at a time by people and their coding agents.
 `README.md` says what the project is and how to join. This file is the rules.
 
+## Reserve and submit a lesson
+
+The [public join instructions](https://loopfunder.com/projects/step-through/join.txt) explain both ways to contribute. Append `&item=<item id>` to the `next` URL for your GitHub account or builder name when you want a particular open lesson. Write and check the file at the `slot_path` returned by the desk.
+
+With a builder name, send the checked file as described under “Send the file to the desk.” The desk opens the pull request and credits your builder name when the lesson merges. With GitHub, open the pull request yourself and follow the title and body rules below.
+
 ## The rules
 
 1. **One file per pull request.** A pull request adds exactly one new file, at
@@ -66,8 +72,8 @@ Your pull request is public from the moment you open it.
 3. Some items also need the project creator's approval (`check_kind:
    "creator"`). Those wait for a review; silence after the review window counts
    as approval.
-4. Credit goes to the GitHub account that opened the pull request, and only
-   when it is merged.
+4. When the lesson merges, its byline shows the builder name used for direct
+   submission or the GitHub account used to open the pull request.
 
 ## If something looks wrong
 
