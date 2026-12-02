@@ -1,7 +1,9 @@
 import { families } from './algorithms.js';
 import { describeInput, diagram } from './diagram.js';
 import { practice } from './player.js';
-import { readIndex, readActivity, watchGuide, relativeTime, replaySteps, readTimeline } from './world.js';
+import { readIndex, readActivity, watchGuide, relativeTime, replaySteps, readTimeline, readBoard, countLine } from './world.js';
+
+let board = null;
 import { guideVisitors } from './visitors.js';
 
 const main = document.getElementById('main');
@@ -116,7 +118,7 @@ function thumbnail(path) {
 }
 function workshop(slots) {
   const section = el('section', 'workshop'), heading = el('div', 'section-head');
-  heading.append(el('h2', '', 'Open lessons'), el('span', 'meta', slots.length + ' available'));
+  heading.append(el('h2', '', 'Open lessons'), el('span', 'meta', board ? board.open + ' open' : ''));
   const grid = el('div', 'grid');
   for (const slot of slots) {
     const card = el('article', 'card'), info = el('div','card-info');
@@ -153,7 +155,8 @@ function course(lessons, slots, target = main, replaying = false) {
   intro.append(el('p', 'family kicker', 'Interactive collection'), title, el('p', 'lead', 'Predict the outcome, then follow each move. Built one checked lesson at a time by people and their agents.'), open);
   hero.append(intro, specimen(lessons));
   const section = el('section'), heading = el('div', 'section-head'), grid = el('div', 'grid');
-  heading.append(el('h2', '', 'The collection'), el('span', 'meta', folio(lessons.length) + ' checked ' + (lessons.length === 1 ? 'lesson' : 'lessons')));
+  const tally = el('span', 'meta' + (replaying ? '' : ' count-line'), countLine(lessons, replaying ? null : board));
+  heading.append(el('h2', '', 'The collection'), tally);
   for (const l of lessons) {
     const card = el('article', 'card'), entry = link('', '#' + l.id, 'card-link'), info = el('div', 'card-info'), image = thumbnail(l.preview ?? 'thumbs/' + l.id + '.svg');
     card.dataset.slot = l.id;
@@ -277,7 +280,6 @@ function lessonView(l) {
 }
 function paintSlots(target, slots, activity, offline) {
   const live = offline ? null : activity?.live;
-  let available = 0;
   const lines = [];
   for (const slot of slots) {
     const row = live?.get(slot.id);
@@ -285,7 +287,6 @@ function paintSlots(target, slots, activity, offline) {
     const label = row?.label || (pending ? 'Accepted · awaiting publication' : '');
     const card = target.querySelector('.workshop [data-slot="' + slot.id + '"]');
     if (label) lines.push([slot.title, label, relativeTime(row?.since ?? activity.changes.get(slot.id)?.at)].filter(Boolean).join(' · '));
-    else available++;
     if (!card) continue;
     const claim = card.querySelector('.join');
     const wasFocused = document.activeElement === claim;
@@ -305,8 +306,17 @@ function paintSlots(target, slots, activity, offline) {
     if (wasFocused) mark.focus({preventScroll:true});
   }
   const tally = target.querySelector('.workshop .section-head .meta');
-  if (tally) tally.textContent = available + ' available';
+  if (tally) tally.textContent = board ? board.open + ' open' : '';
   return lines;
+}
+
+async function refreshBoard() {
+  try { board = await readBoard(); } catch { board = null; }
+}
+function paintCounts(index) {
+  for (const line of main.querySelectorAll('.count-line')) line.textContent = countLine(index.lessons, board);
+  const tally = main.querySelector('.workshop .section-head .meta');
+  if (tally) tally.textContent = board ? board.open + ' open' : '';
 }
 
 async function showReplay(index) {
@@ -331,7 +341,7 @@ async function showReplay(index) {
   main.replaceChildren(panel, world);
   play.disabled = position.disabled = true;
   status.textContent = 'Opening the collection history…';
-  const [history, activity] = await Promise.all([readTimeline(), readActivity().catch(() => null)]);
+  const [history, activity] = await Promise.all([readTimeline(), readActivity().catch(() => null), refreshBoard()]);
   const steps = replaySteps(index.lessons, history);
   let step = 0, timer, playing = false;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -339,22 +349,14 @@ async function showReplay(index) {
   position.disabled = play.disabled = !steps.length;
   function draw() {
     const active = new Map();
-    for (const e of steps.slice(0,step)) {
-      if (e.kind !== 'removed') active.set(e.id,e);
-      else if (active.get(e.id)?.installation === e.installation) active.delete(e.id);
-    }
+    for (const e of steps.slice(0,step)) active.set(e.id,e);
     const end = step === steps.length;
-    const lessons = end ? index.lessons : index.lessons.filter(l => active.has(l.id) && !active.get(l.id).historical);
+    const lessons = end ? index.lessons : index.lessons.filter(l => active.has(l.id));
     course(lessons, end ? index.open : [], world, !end);
     if (end) paintSlots(world, index.open, activity, !activity);
-    const historical = end ? [] : [...active.values()].filter(e => e.historical);
-    for (const e of historical) {
-      const name = index.open.find(s=>s.id===e.id)?.title ?? e.id.toUpperCase();
-      world.append(el('p','historical','Previously published lesson · '+name));
-    }
     // Open the ordinary lesson player from any point in the history.
     for (const a of world.querySelectorAll('a[href^="#"]')) a.href = './'+a.hash;
-    const last = steps[step-1], total = lessons.length + historical.length;
+    const last = steps[step-1], total = lessons.length;
     const date = last?.at ? new Date(last.at).toLocaleDateString(undefined,{year:'numeric', month:'short', day:'numeric'}) :
       last ? 'Publication date unavailable' : 'Before the first lesson';
     status.textContent = date+' · '+total+(total === 1 ? ' lesson' : ' lessons')+(end ? ' · Published collection' : '');
@@ -458,6 +460,7 @@ async function mount() {
     }
     window.addEventListener('hashchange', route);
     route();
+    refreshBoard().then(() => paintCounts(index));
     watchGuide(index, (next, state, isOffline) => {
       activity = state;
       offline = isOffline;
@@ -467,6 +470,7 @@ async function mount() {
         for (const l of next.lessons) if (!index.lessons.some(old => old.id === l.id)) arrivals.set(l.id, new Date().toISOString());
       }
       index = next;
+      if (changed) refreshBoard().then(() => paintCounts(index));
       if (changed && (!previous || !index.lessons.some(l=>l.id===previous))) {
         const focused = document.activeElement;
         const id = focused.closest('[data-slot]')?.dataset.slot;

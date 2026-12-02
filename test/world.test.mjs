@@ -31,17 +31,44 @@ test('live snapshots, a deduplicated arrival and removal describe the same slot'
   assert.equal(state.live.get('a008').label,'Claimed');
 });
 
-test('timeline orders installations and removals, then converges on the published registry',()=>{
-  const published=[{id:'a030'},{id:'a001'}];
+test('the replay leaves removals out: a removed lesson never appears and a refill arrives normally',()=>{
+  const published=[{id:'a030'},{id:'a001'},{id:'a005'}];
   const steps=world.replaySteps(published,[
     {item_id:'a008',accepted_at:at,removed_at:later},
+    {item_id:'a005',accepted_at:at,removed_at:later},
     {item_id:'a030',accepted_at:later},
+    {item_id:'a005',accepted_at:later},
     {item_id:'a010',accepted_at:later}, // desk ahead of the actual site
     {item_id:'../a021',accepted_at:at},
   ]);
-  assert.deepEqual(steps.map(s=>[s.id,s.kind]),[['a008','accepted'],['a008','removed'],['a030','accepted'],['a001','published']]);
+  assert.deepEqual(steps.map(s=>[s.id,s.kind]),[['a005','accepted'],['a030','accepted'],['a001','published']]);
+  assert.ok(steps.every(s=>s.kind!=='removed'));
+  assert.equal(steps[0].at,later);
   assert.equal(steps.at(-1).at,null);
-  assert.deepEqual(world.replaySteps(published,[]).map(s=>s.id),['a001','a030']);
+  assert.deepEqual(world.replaySteps(published,[]).map(s=>s.id),['a001','a005','a030']);
+});
+
+test('the count line separates founding lessons from contributors and takes open numbers from the board',()=>{
+  const lessons=['a001','a002','a003','a004','a005','a030'].map(id=>({id}));
+  const tickets=new Set(Array.from({length:30},(_,i)=>'a'+String(i+4).padStart(3,'0')));
+  assert.equal(world.countLine(lessons,{open:23,merged:7,total:30,tickets}),
+    '10 lessons built: 3 founding, 7 by contributors · 23 open of 30 lesson slots');
+  assert.equal(world.countLine(lessons,null),'6 lessons built');
+  assert.equal(world.countLine([{id:'a001'}],{open:30,merged:0,total:30,tickets}),
+    '1 lesson built: 1 founding, 0 by contributors · 30 open of 30 lesson slots');
+});
+
+test('the board read rejects malformed counters so no stale or invented total is shown',async t=>{
+  const reply={value:null};
+  t.mock.method(globalThis,'fetch',async url=>{
+    assert.equal(new URL(url).searchParams.get('action'),'board');
+    return Response.json(reply.value);
+  });
+  reply.value={counters:{open:23,merged:7},items:[{item_id:'a004',state:'merged'},{item_id:'a008',state:'open'},{item_id:'x'}]};
+  const board=await world.readBoard();
+  assert.deepEqual([board.open,board.merged,board.total],[23,7,2]);
+  reply.value={counters:{open:'23',merged:7},items:[]};
+  await assert.rejects(world.readBoard());
 });
 
 function watcher(t, responses) {

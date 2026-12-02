@@ -27,16 +27,15 @@ export function activityState(previous, page) {
   return {live, changes, seq, cursor: page.cursor};
 }
 
+// A removed lesson never appears in the replay. A refilled slot arrives like any other lesson.
 export function replaySteps(lessons, history) {
   const built = new Set(lessons.map(l => l.id)), dated = new Set(), steps = [];
   for (const [installation, row] of history.slice(0, 5000).entries()) {
     if (!validSlot(row?.item_id) || !Number.isFinite(Date.parse(row.accepted_at))) continue;
     const id = row.item_id;
-    const historical = Number.isFinite(Date.parse(row.removed_at)) && Date.parse(row.removed_at) >= Date.parse(row.accepted_at);
-    if (!historical && !built.has(id)) continue;
-    steps.push({id, installation, historical, kind:'accepted', at:row.accepted_at});
-    if (historical) steps.push({id, installation, kind:'removed', at:row.removed_at});
-    else dated.add(id);
+    if (row.removed_at || !built.has(id) || dated.has(id)) continue;
+    steps.push({id, installation, kind:'accepted', at:row.accepted_at});
+    dated.add(id);
   }
   steps.sort((a,b) => Date.parse(a.at) - Date.parse(b.at) || a.id.localeCompare(b.id) || a.installation - b.installation);
   for (const id of [...built].sort()) {
@@ -85,6 +84,26 @@ export async function readIndex(signal) {
     if (!Array.isArray(slot.needs) || !Number.isFinite(slot.effort?.minutes) || !slot.preview) throw Error('Incomplete slot');
   }
   return {lessons:index.lessons.sort((a,b) => Number(b.tier === 'showcase') - Number(a.tier === 'showcase')), open};
+}
+
+const count = value => Number.isSafeInteger(value) && value >= 0;
+
+// Board numbers come only from the desk. Without them the line states built lessons only.
+export async function readBoard(signal) {
+  const data = await json(desk + '?action=board&project=step-through', signal);
+  const open = data?.counters?.open, merged = data?.counters?.merged;
+  if (!count(open) || !count(merged) || !Array.isArray(data.items)) throw Error('Invalid board');
+  const tickets = new Set(data.items.map(item => item?.item_id).filter(validSlot));
+  return {open, merged, total: tickets.size, tickets};
+}
+
+// Founding lessons are published lessons that are not desk tickets.
+export function countLine(lessons, board) {
+  const plural = n => n + (n === 1 ? ' lesson' : ' lessons');
+  if (!board) return plural(lessons.length) + ' built';
+  const founding = lessons.filter(l => !board.tickets.has(l.id)).length;
+  return plural(founding + board.merged) + ' built: ' + founding + ' founding, ' + board.merged +
+    ' by contributors · ' + board.open + ' open of ' + board.total + ' lesson slots';
 }
 
 export async function readActivity(state, signal) {

@@ -294,6 +294,10 @@ h1,h2,h3 {
   letter-spacing: .08em;
   font-size: 11px;
 }
+.section-head { flex-wrap: wrap; }
+.section-head h2 { flex: 0 0 auto; }
+.section-head .count-line { flex: 1 1 260px; text-align: right; line-height: 1.6; }
+@media (max-width: 600px) { .section-head .count-line { text-align: left; } }
 .grid {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
