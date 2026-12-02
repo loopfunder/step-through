@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { writeThumbs } from '../tools/make-thumbs.mjs';
+import { renderThumb, writeThumbs } from '../tools/make-thumbs.mjs';
 
 test('filling and reopening a lesson keeps the item preview current', () => {
   const destination = mkdtempSync(join(tmpdir(), 'step-plates-'));
@@ -25,8 +25,7 @@ test('filling and reopening a lesson keeps the item preview current', () => {
   } finally { rmSync(destination,{recursive:true,force:true}); }
 });
 
-test('actual input plates preserve edge endpoints, weights, values and target', async () => {
-  const { renderThumb } = await import('../tools/make-thumbs.mjs');
+test('actual input plates preserve edge endpoints, weights, values and target', () => {
   const item = {item_id:'a007'};
   const array = {algorithm:'binary-search',title:'Middle',input:{values:[-6,0,7,15],target:14}};
   const drawing = renderThumb(item,array);
@@ -38,6 +37,22 @@ test('actual input plates preserve edge endpoints, weights, values and target', 
   assert.equal((plate.match(/marker-end=/g) ?? []).length,3);
   assert.equal((plate.match(/<circle /g) ?? []).length,3);
   assert.match(plate,/>6<\/text>/);
+});
+
+test('only insertion sort marks the final array cell as the held key', () => {
+  const item = { item_id: 'a010' };
+  const values = [1, 3, 5, 7];
+  function barColors(algorithm, input) {
+    const svg = renderThumb(item, { algorithm, input, title: 'Array lesson' });
+    const bars = [...svg.matchAll(/<rect [^>]*rx="2"[^>]*fill="([^"]+)"/g)];
+    assert.equal(bars.length, values.length);
+    return bars.map(match => match[1]);
+  }
+  const search = barColors('binary-search', { values, target: 8 });
+  assert.equal(new Set(search).size, 1, 'no search index should be highlighted before a prediction');
+  const sort = barColors('insertion-sort', { values });
+  assert.equal(new Set(sort.slice(0, -1)).size, 1);
+  assert.notEqual(sort.at(-1), sort[0], 'insertion sort highlights its final key');
 });
 
 test('slot sketches preserve the calibrated study size and decision count', () => {

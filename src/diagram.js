@@ -107,7 +107,7 @@ export function diagram({ input, algorithm }, doc = document, markerId, compact 
         width: w - 4,
         height: h,
         rx: 2,
-        fill: i === vals.length - 1 ? accent : '#648779',
+        fill: algorithm === 'insertion-sort' && i === vals.length - 1 ? accent : '#648779',
       });
       type(x + w / 2, 146, v, { 'font-size': compact ? Math.min(20, w * .65) : 13 });
     }
