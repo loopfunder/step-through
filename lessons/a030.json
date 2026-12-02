@@ -1,0 +1,12 @@
+{
+  "id": "a030",
+  "algorithm": "bfs",
+  "title": "When Routes Travel Together",
+  "statement": "M and R each carry two shortest approaches, so four routes reach the goal even though each takes only three edges.",
+  "input": {
+    "start": "W",
+    "goal": "Z",
+    "edges": [["W", "F"], ["W", "G"], ["F", "G"], ["F", "M"], ["F", "R"], ["G", "M"], ["G", "R"], ["M", "Z"], ["R", "Z"]]
+  },
+  "question": {"kind": "hops", "answers": [4, 5, 2, 3], "correct": 3}
+}
